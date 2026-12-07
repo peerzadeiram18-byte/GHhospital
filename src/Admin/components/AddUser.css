@@ -1,162 +1,784 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+  --au-bg-900: #042f24;
+  --au-bg-800: #053d2e;
+  --au-bg-700: #064e3b;
+  --au-bg-600: #0a6447;
+
+  --au-accent: #f5b93a;
+  --au-accent-dk: #d99a1e;
+
+  --au-page: #eef4f1;
+  --au-card: #ffffff;
+
+  --au-line: #e2e8e5;
+  --au-line-2: #cbd5d1;
+
+  --au-text: #0f2a22;
+  --au-text-2: #4b5f58;
+  --au-muted: #718078;
+
+  --au-input-bg: #f7faf9;
+
+  --au-radius: 16px;
+  --au-shadow: 0 12px 35px rgba(4, 47, 36, 0.10);
+}
+
+/* =========================================
+   2. GLOBAL
+========================================= */
+
+.add-user-page,
+.add-user-page * {
+  box-sizing: border-box;
+}
+
+.add-user-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 25px;
+  background: var(--au-page);
+  font-family: 'Inter', sans-serif;
+  color: var(--au-text);
+  border-radius: 15px;
+}
+
+/* =========================================
+   3. MAIN TWO COLUMN LAYOUT
+========================================= */
+
+.background-div {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+}
+
+/* =========================================
+   4. COMMON CARD
+========================================= */
+
 .form-container2 {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--au-card);
+  border: 1px solid var(--au-line);
+  border-radius: var(--au-radius);
+  box-shadow: var(--au-shadow);
+}
+
+/* =========================================
+   5. CARD HEADER
+========================================= */
+
+.form-container2 .form-title {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 20px;
-  margin: 20px auto;
-  width: 80%;
-  max-width: 800px;
+  align-items: center;
+  gap: 13px;
 
-  background-color: #FFFDF9;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(139, 94, 60, 0.12);
+  min-height: 76px;
+  margin: 0;
+  padding: 18px 24px;
 
-  height: auto;
-  overflow-y: auto;
-  max-height: 90vh;
+  color: #ffffff;
+  background: var(--au-bg-700);
 
-  border: 1px solid #E5D8CC;
+  border-bottom: 3px solid var(--au-accent);
+
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
 }
 
-.schedule-row select,
-.schedule-row input {
-  flex: 1;
-  min-width: 120px;
+/* Header icon */
+
+.form-container2 .form-title::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  background-color: var(--au-accent);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 21px;
+
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-.schedule-add-btn {
-  margin-top: 10px;
-  margin-bottom: 15px;
-  width: 100%;
+/* Bulk upload icon */
+
+.bulk-upload-card .form-title::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23064e3b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 16V4'/><path d='M7 9l5-5 5 5'/><path d='M4 20h16'/></svg>");
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .form-container2 {
-    width: 95%;
-    padding: 15px;
-  }
+/* Register icon */
+
+.register-from .form-title::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23064e3b' stroke-width='2.2' stroke-linecap='round'><circle cx='10' cy='8' r='4'/><path d='M3 21c0-3.9 3.1-7 7-7s7 3.1 7 7'/><path d='M19 8v6M16 11h6'/></svg>");
 }
 
-.form-title {
-  margin-bottom: 15px;
-  text-align: center;
-  color: #6B4F3A;
-  font-size: 1.4rem;
-  font-weight: 600;
-}
-
-/* Inputs */
-
-form input,
-form select,
-.bulk-dropdown {
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 10px;
-
-  border-radius: 8px;
-  border: 1px solid #D6C6B8;
-
-  background: #FFFDF9;
-  color: #4B3A2F;
-
-  font-size: 14px;
-  outline: none;
-}
-
-form input:focus,
-form select:focus,
-.bulk-dropdown:focus {
-  border-color: #8B5E3C;
-  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.15);
-}
-
-/* Schedule row */
-
-.schedule-row {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
-
-/* Main Buttons */
-
-button {
-  padding: 8px 14px;
-
-  background-color: #8B5E3C;
-
-  border: none;
-  border-radius: 8px;
-
-  color: #FFFDF9;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-button:hover {
-  background-color: #6B4F3A;
-}
-
-/* Toggle Button */
-
-.toggle-btn {
-  background-color: #C89B3C;
-  color: #fff;
-}
-
-.toggle-btn:hover {
-  background-color: #B8860B;
-}
-
-/* Submit Button */
-
-.submit-btn {
-  margin-top: 15px;
-  width: 100%;
-
-  background-color: #8B5E3C;
-}
-
-.submit-btn:hover {
-  background-color: #6B4F3A;
-}
-
-/* Bulk Upload Card */
+/* =========================================
+   6. BULK UPLOAD CARD
+========================================= */
 
 .bulk-upload-card {
-  margin-bottom: 25px;
+  position: sticky;
+  top: 20px;
+  padding-bottom: 22px;
 }
 
-/* Upload Box */
+.bulk-dropdown {
+  display: block;
+  width: calc(100% - 48px);
+  min-height: 48px;
+
+  margin: 22px 24px 0;
+  padding: 12px 15px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  color: var(--au-text);
+  background: var(--au-input-bg);
+
+  border: 1.5px solid var(--au-line-2);
+  border-radius: 10px;
+
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.bulk-dropdown:focus {
+  border-color: var(--au-bg-600);
+  box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.10);
+}
+
+/* =========================================
+   7. BULK UPLOAD BOX
+========================================= */
 
 .bulk-upload-box {
-  margin-top: 15px;
-  padding: 20px;
+  margin: 18px 24px 0;
+  padding: 25px 20px;
 
-  border: 1px solid #E5D8CC;
-  background: #F7F3EE;
-
-  border-radius: 10px;
   text-align: center;
+
+  background: #f7faf9;
+  border: 2px dashed #a6bdb3;
+  border-radius: 13px;
+
+  transition: 0.25s ease;
+}
+
+.bulk-upload-box:hover {
+  background: #fffaf0;
+  border-color: var(--au-accent);
 }
 
 .bulk-upload-box h4 {
-  margin-bottom: 15px;
-
-  color: #6B4F3A;
-  font-size: 1rem;
-  font-weight: 600;
+  margin: 0 0 18px;
+  color: var(--au-bg-700);
+  font-size: 15px;
+  font-weight: 700;
 }
 
-/* Error */
+/* CSV input */
 
-.error-text {
-  color: #B22222;
-  font-size: 0.85rem;
-  font-weight: 500;
+.bulk-upload-box input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-bottom: 18px;
+
+  padding: 10px;
+
+  color: var(--au-muted);
+  background: #ffffff;
+
+  border: 1px solid var(--au-line);
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.bulk-upload-box input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 9px 13px;
+
+  color: #ffffff;
+  background: var(--au-bg-700);
+
+  border: none;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.bulk-upload-box input[type="file"]::file-selector-button:hover {
+  background: var(--au-bg-600);
+}
+
+/* Upload button */
+
+.upload-btn {
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 18px;
+
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 15px rgba(245, 185, 58, 0.22);
+  transition: 0.2s ease;
+}
+
+.upload-btn:hover:not(:disabled) {
+  background: var(--au-accent-dk);
+  transform: translateY(-2px);
+}
+
+.upload-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Bulk tip */
+
+.bulk-upload-card::after {
+  content: "Tip: Upload a CSV file to add multiple users at once.";
+
+  display: block;
+  margin: 18px 24px 0;
+  padding: 12px 14px;
+
+  color: #66502c;
+  background: rgba(245, 185, 58, 0.13);
+
+  border-left: 4px solid var(--au-accent);
+  border-radius: 7px;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   8. REGISTER FORM
+========================================= */
+
+.register-from {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Form grid */
+
+.register-from form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 17px 18px;
+
+  width: 100%;
+  padding: 25px;
+}
+
+.register-from form > * {
+  min-width: 0;
+}
+
+/* Input fields */
+
+.register-from form > input,
+.register-from form > select {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+
+  color: var(--au-text);
+  background: var(--au-input-bg);
+
+  border: 1.5px solid var(--au-line-2);
+  border-radius: 10px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  transition: 0.2s ease;
+}
+
+.register-from form > input::placeholder {
+  color: #8a9a94;
+}
+
+.register-from form > input:focus,
+.register-from form > select:focus {
+  background: #ffffff;
+  border-color: var(--au-bg-600);
+  box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.10);
+}
+
+.register-from form > select {
+  cursor: pointer;
+}
+
+/* Full width fields */
+
+.register-from form > input[name="name"],
+.register-from form > input[name="email"],
+.register-from form > input[name="password"],
+.register-from form > select[name="role"],
+.register-from form > select[name="doctorType"],
+.register-from form > select[name="specialty"],
+.register-from form > select[name="department"],
+.register-from form > select[name="designation"],
+.register-from form > input[name="medicalLicenseNumber"],
+.register-from form > input[name="contactNumber"],
+.register-from form > h4,
+.register-from form > .schedule-row,
+.register-from form > .schedule-add-btn,
+.register-from form > .submit-btn,
+.register-from form > .error-text {
+  grid-column: 1 / -1;
+}
+
+/* =========================================
+   9. VALIDATION ERRORS
+========================================= */
+
+.register-from .error-text {
+  margin-top: -12px;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* =========================================
+   10. SCHEDULE HEADING
+========================================= */
+
+.register-from form > h4 {
+  margin: 10px 0 0;
+  padding: 12px 15px;
+
+  color: var(--au-bg-700);
+  background: #f0f7f3;
+
+  border-left: 4px solid var(--au-accent);
+  border-radius: 7px;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* =========================================
+   11. DOCTOR SCHEDULE ROW
+========================================= */
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 1.3fr) minmax(100px, 1fr) minmax(100px, 1fr) auto auto;
+
+  gap: 10px;
+  align-items: center;
+
+  width: 100%;
+  padding: 14px;
+
+  background: #f8faf9;
+  border: 1px solid var(--au-line);
+  border-radius: 11px;
+}
+
+/* Schedule select and time */
+
+.schedule-row select,
+.schedule-row input[type="time"] {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 8px 10px;
+
+  color: var(--au-text);
+  background: #ffffff;
+
+  border: 1px solid var(--au-line-2);
+  border-radius: 8px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.schedule-row select:focus,
+.schedule-row input[type="time"]:focus {
+  border-color: var(--au-bg-600);
+}
+
+/* Checkbox */
+
+.schedule-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+
+  accent-color: var(--au-bg-700);
+  cursor: pointer;
+}
+
+/* Remove button */
+
+.schedule-row > button {
+  min-height: 37px;
+  padding: 8px 12px;
+
+  color: #b91c1c;
+  background: #feecec;
+
+  border: none;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.schedule-row > button:hover {
+  background: #fecaca;
+}
+
+/* =========================================
+   12. ADD SCHEDULE BUTTON
+========================================= */
+
+.schedule-add-btn {
+  justify-self: start;
+  min-height: 42px;
+  padding: 10px 18px;
+
+  color: #ffffff;
+  background: var(--au-bg-700);
+
+  border: none;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.schedule-add-btn:hover {
+  background: var(--au-bg-600);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   13. REGISTER BUTTON
+========================================= */
+
+.submit-btn {
+  width: 100%;
+  min-height: 49px;
+  margin-top: 8px;
+  padding: 13px 20px;
+
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 7px 18px rgba(245, 185, 58, 0.24);
+  transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: var(--au-accent-dk);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(245, 185, 58, 0.30);
+}
+
+/* =========================================
+   14. REGISTER ANOTHER USER BUTTON
+========================================= */
+
+.register-from > .toggle-btn {
+  display: block;
+  width: calc(100% - 50px);
+  min-height: 47px;
+
+  margin: 24px 25px;
+  padding: 12px 18px;
+
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.register-from > .toggle-btn:hover {
+  background: var(--au-accent-dk);
+}
+
+/* =========================================
+   15. BUTTON COMMON STATES
+========================================= */
+
+.add-user-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================================
+   16. TOAST NOTIFICATIONS
+========================================= */
+
+.Toastify__toast {
+  border-radius: 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+}
+
+.Toastify__toast--success {
+  color: var(--au-text);
+  background: #ffffff;
+  border-left: 4px solid #16a34a;
+}
+
+.Toastify__toast--error {
+  color: #991b1b;
+  background: #fff1f2;
+  border-left: 4px solid #dc2626;
+}
+
+/* =========================================
+   17. LAPTOP RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .background-div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .bulk-upload-card {
+    position: static;
+  }
+
+  .schedule-row {
+    grid-template-columns: minmax(120px, 1.2fr) 1fr 1fr auto auto;
+  }
+}
+
+/* =========================================
+   18. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .add-user-page {
+    padding: 18px;
+  }
+
+  .background-div {
+    gap: 18px;
+  }
+
+  .form-container2 .form-title {
+    min-height: 68px;
+    padding: 15px 18px;
+    font-size: 16px;
+  }
+
+  .register-from form {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .schedule-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .schedule-row > button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   19. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 520px) {
+  .add-user-page {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .background-div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .form-container2 {
+    border-radius: 12px;
+  }
+
+  .form-container2 .form-title {
+    min-height: 62px;
+    padding: 13px 15px;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .form-container2 .form-title::before {
+    width: 34px;
+    height: 34px;
+    background-size: 18px;
+  }
+
+  .bulk-dropdown {
+    width: calc(100% - 30px);
+    margin: 18px 15px 0;
+  }
+
+  .bulk-upload-box {
+    margin: 15px;
+    padding: 18px 13px;
+  }
+
+  .bulk-upload-card::after {
+    margin: 15px;
+  }
+
+  .register-from form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 17px 15px 20px;
+  }
+
+  .register-from form > * {
+    grid-column: 1 / -1;
+  }
+
+  .register-from form > input,
+  .register-from form > select {
+    min-height: 45px;
+    font-size: 13px;
+  }
+
+  .schedule-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .schedule-row select,
+  .schedule-row input[type="time"] {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .schedule-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+
+  .schedule-row > button {
+    width: 100%;
+    min-height: 39px;
+  }
+
+  .schedule-add-btn {
+    width: 100%;
+  }
+
+  .submit-btn {
+    width: 100%;
+    min-height: 47px;
+  }
+
+  .register-from > .toggle-btn {
+    width: calc(100% - 30px);
+    margin: 18px 15px;
+  }
+}
+
+/* =========================================
+   20. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .add-user-page {
+    padding: 8px;
+  }
+
+  .form-container2 .form-title {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .register-from form {
+    padding: 13px;
+  }
+
+  .bulk-upload-box {
+    padding: 14px 10px;
+  }
+
+  .bulk-dropdown {
+    font-size: 12px;
+  }
 }

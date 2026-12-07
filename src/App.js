@@ -1,4 +1,5 @@
 // App.js
+import Home from './components/Dashboard/Home.js';
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import AdminDashboard from './Admin/components/AdminDashboard';
@@ -76,7 +77,11 @@ import CompleteScan from './components/Dashboard/CompleteScan';
 import SonographyDashboard from "./components/Dashboard/SonographyDashboard";
 
 import RadiologyDashboard from "./components/Dashboard/RadiologyDashboard";
+// import RadiologyReview from "./components/Dashboard/RadiologyReview";
+import RadiologyReport from "./components/Dashboard/RadiologyReport";
 
+
+import DoctorRadiologyReview from "./components/Dashboard/DoctorRadiologyReview";
 
 import MonthlyLabReport from './Admin/components/MonthlyLabReport.js';
 import LabDashboard from './components/Dashboard/LabDashboard.js';
@@ -287,6 +292,26 @@ element={<QueueManagement />}
      </Route>
   <Route  element={<ProtectedRoute role="DOCTOR" />} >
     <Route path="/doctor-dashboard"  element={<DoctorDashboard />}>
+
+
+{/* <Route
+  path="/radiology-report/:id"
+  element={<RadiologyReport />}
+/> */}
+
+
+<Route
+ path="radiology-review"
+ element={<DoctorRadiologyReview />}
+/>
+
+{/* <Route path="radiology-review" element={<RadiologyReview />} /> */}
+
+{/* <Route
+ path="radiology-review"
+ element={<DoctorDashboardHome />}
+/> */}
+
  <Route index element={<DoctorDashboardHome />} />
 <Route path="home" element={<DoctorDashboardHome />} />
    <Route index element={<OPDConsultationForm />} />
@@ -327,6 +352,10 @@ element={<QueueManagement />}
   element={<RadiologyDashboard />}
 />
 
+  <Route
+    path="/radiology-report/:id"
+    element={<RadiologyReport />}
+  />
 
 
 {/* <Route path="/sonography-dashboard" element={<SonographyDashboard />}>
@@ -388,7 +417,9 @@ element={<QueueManagement />}
  
 
 
-      <Route path="/" element={<Login />} />
+      {/* <Route path="/" element={<Login />} /> */}
+            <Route path="/" element={<Home />} />
+
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
     
