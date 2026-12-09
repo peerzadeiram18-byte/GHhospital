@@ -1,0 +1,567 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* All classes use the "sd-" prefix so they never clash with other dashboards */
+
+.sd-layout {
+  --sd-primary: #087f5b;
+  --sd-primary-light: #e5f4ee;
+  --sd-main-bg: #f4f8f6;
+  --sd-text-dark: #243b36;
+  /* CHANGED: was #84928d (~3.1:1 on white, fails WCAG AA for 11-12px text) */
+  --sd-text-muted: #5b6b65;
+  --sd-border: #e7eeea;
+  --sd-sidebar-width: 270px;
+  --sd-topbar-height: 76px;
+  --sd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--sd-main-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* ADDED: stops iOS from inflating text on rotate */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.sd-layout *,
+.sd-layout *::before,
+.sd-layout *::after {
+  box-sizing: border-box;
+}
+
+.sd-layout button {
+  font-family: inherit;
+  /* ADDED: removes the 300ms tap delay / double-tap zoom on buttons */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Sidebar ---------- */
+.sd-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sd-sidebar-width);
+  max-width: 86vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #064e3b;
+  border-right: 1px solid #053d2e;
+  color: #ffffff;
+  z-index: 1001;
+  /* ADDED: keeps notch / landscape cut-outs from covering the sidebar */
+  padding-left: env(safe-area-inset-left);
+}
+
+.sd-sidebar-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s var(--sd-ease), visibility 0s;
+}
+
+.sd-sidebar-closed {
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.3s var(--sd-ease), visibility 0s linear 0.3s;
+}
+
+.sd-brand {
+  height: var(--sd-topbar-height);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  border-bottom: 1px solid #053d2e;
+  flex-shrink: 0;
+}
+
+.sd-logo {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #064e3b;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.sd-logo svg {
+  font-size: 29px;
+}
+
+.sd-brand-text {
+  min-width: 0; /* ADDED: lets long brand names truncate instead of pushing the sidebar */
+}
+
+.sd-brand-text h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-brand-text span {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #a7d8c4;
+}
+
+.sd-sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #2f6b58 transparent;
+}
+
+.sd-sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sd-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #2f6b58;
+  border-radius: 10px;
+}
+
+.sd-sidebar-heading {
+  margin: 0 0 12px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em; /* CHANGED: small-caps style section label, current dashboard trend */
+  text-transform: uppercase;
+  color: #a7d8c4;
+}
+
+.sd-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sd-link {
+  position: relative; /* ADDED: anchors the active indicator bar */
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  text-align: left;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px; /* CHANGED: 13px -> 14px for readability */
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+/* ADDED: long labels truncate instead of wrapping and breaking row height */
+.sd-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* CHANGED: hover only on devices that really hover (no sticky hover on touch) */
+@media (hover: hover) {
+  .sd-link:hover {
+    background: #0a6447;
+  }
+}
+
+.sd-link:active {
+  transform: scale(0.98); /* ADDED: tactile press feedback */
+}
+
+.sd-link.active {
+  background: #0f7a57;
+  font-weight: 700;
+}
+
+/* ADDED: left accent bar on the active item */
+.sd-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #7ee0b9;
+}
+
+.sd-link:focus-visible,
+.sd-toggle:focus-visible,
+.sd-icon-btn:focus-visible {
+  outline: 3px solid #7ee0b9;
+  outline-offset: 2px;
+}
+
+.sd-layout .sd-nav-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.sd-sidebar-bottom {
+  flex-shrink: 0;
+  padding: 12px 14px 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  border-top: 1px solid #053d2e;
+}
+
+.sd-logout {
+  color: #ffb4b4;
+}
+
+@media (hover: hover) {
+  .sd-logout:hover {
+    background: #7f1d1d;
+    color: #ffffff;
+  }
+}
+
+/* ---------- Main ---------- */
+.sd-main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s var(--sd-ease);
+}
+
+.sd-main-expanded {
+  margin-left: var(--sd-sidebar-width);
+}
+
+.sd-main-full {
+  margin-left: 0;
+}
+
+/* ---------- Topbar ---------- */
+.sd-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  height: var(--sd-topbar-height);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* CHANGED: side padding now respects notch / rounded-corner safe areas */
+  padding: 0 max(30px, env(safe-area-inset-right)) 0 max(30px, env(safe-area-inset-left));
+  background: #ffffff; /* fallback */
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px); /* ADDED: frosted sticky header */
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.sd-topbar-left,
+.sd-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sd-topbar-left {
+  min-width: 0;
+}
+
+.sd-topbar-right {
+  flex-shrink: 0;
+}
+
+.sd-toggle,
+.sd-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sd-border);
+  background: #ffffff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.sd-toggle:active,
+.sd-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.sd-toggle {
+  color: var(--sd-primary);
+}
+
+.sd-icon-btn {
+  color: #5f7168; /* CHANGED: slightly darker for contrast */
+}
+
+@media (hover: hover) {
+  .sd-toggle:hover {
+    background: var(--sd-primary-light);
+  }
+
+  .sd-icon-btn:hover {
+    background: var(--sd-main-bg);
+  }
+}
+
+.sd-topbar-title {
+  min-width: 0;
+}
+
+.sd-topbar-title h3,
+.sd-topbar-title p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-topbar-title h3 {
+  margin: 0;
+  font-size: clamp(14px, 1.1vw + 10px, 17px); /* CHANGED: fluid type instead of fixed 16px */
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--sd-text-dark);
+}
+
+.sd-topbar-title p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--sd-text-muted);
+}
+
+.sd-notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #ed6868;
+  border: 2px solid #ffffff; /* ADDED: ring so the dot stays readable on any background */
+  border-radius: 50%;
+}
+
+.sd-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-left: 17px;
+  border-left: 1px solid var(--sd-border);
+}
+
+.sd-avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sd-primary-light);
+  color: var(--sd-primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sd-avatar svg {
+  font-size: 25px;
+}
+
+.sd-profile-details h4 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sd-text-dark);
+}
+
+.sd-profile-details span {
+  font-size: 11px;
+  color: var(--sd-text-muted);
+}
+
+/* ---------- Content ---------- */
+.sd-content {
+  flex: 1;
+  min-width: 0;
+  padding:
+    clamp(16px, 2.2vw, 27px)
+    max(clamp(14px, 2.5vw, 30px), env(safe-area-inset-right))
+    max(clamp(16px, 2.2vw, 27px), env(safe-area-inset-bottom))
+    max(clamp(14px, 2.5vw, 30px), env(safe-area-inset-left));
+  background: var(--sd-main-bg);
+}
+
+/* White card that wraps whichever page is selected (replaces the MUI Paper) */
+.sd-panel {
+  min-width: 0;
+  width: 100%;
+  max-width: 1680px; /* ADDED: stops the card stretching edge-to-edge on 2K/4K screens */
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 30px);
+  background: #ffffff;
+  border: 1px solid var(--sd-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(16, 52, 40, 0.04), 0 8px 24px -12px rgba(16, 52, 40, 0.1);
+  /* Wide tables scroll inside the card, not the page.
+     Note: overflow-x:auto makes overflow-y compute to auto too, so absolutely
+     positioned dropdowns inside pages can be clipped - give those pages their own
+     portal/popover if you hit that. */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; /* ADDED: horizontal swipe in a table won't trigger browser back */
+  animation: sd-page-in 0.35s var(--sd-ease) both; /* ADDED: replays on each page switch (key in JSX) */
+}
+
+.sd-welcome h2 {
+  margin: 0 0 8px;
+  font-size: clamp(18px, 1vw + 14px, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--sd-text-dark);
+}
+
+.sd-welcome p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--sd-text-muted);
+}
+
+/* ---------- Drawer overlay (hidden on desktop) ---------- */
+.sd-overlay {
+  display: none;
+}
+
+/* TABLET + MOBILE (< 1024px): sidebar becomes a drawer */
+@media (max-width: 1023.98px) {
+  .sd-main,
+  .sd-main-expanded,
+  .sd-main-full {
+    margin-left: 0;
+  }
+
+  .sd-sidebar-open {
+    box-shadow: 8px 0 32px rgba(6, 40, 30, 0.25);
+  }
+
+  .sd-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 40, 32, 0.45);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    animation: sd-fade-in 0.25s ease both;
+  }
+
+  .sd-topbar {
+    padding-inline: max(22px, env(safe-area-inset-left)) max(22px, env(safe-area-inset-right));
+  }
+}
+
+/* MOBILE (< 768px) */
+@media (max-width: 767.98px) {
+  .sd-layout {
+    --sd-topbar-height: 64px;
+  }
+
+  .sd-topbar {
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+  }
+
+  .sd-topbar-left,
+  .sd-topbar-right {
+    gap: 10px;
+  }
+
+  .sd-topbar-title p {
+    display: none;
+  }
+
+  .sd-profile {
+    padding-left: 10px;
+  }
+
+  .sd-profile-details {
+    display: none;
+  }
+
+  .sd-toggle,
+  .sd-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* On phones the card goes edge-to-edge-ish so tables/forms get more room */
+  .sd-panel {
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .sd-topbar-title {
+    display: none;
+  }
+}
+
+@media (min-width: 1800px) {
+  .sd-content {
+    padding-inline: 40px;
+  }
+}
+
+@keyframes sd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sd-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-layout *,
+  .sd-layout *::before,
+  .sd-layout *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -569,7 +569,7 @@ const payload = {
 
           <div class="header">
             <div class="hospital-name">
-              Dr. M.I. Jamkhanawala Tibbia Medical College
+              Kloud Hospital Systems
             </div>
             <div class="hospital-address">
               Anjuman-I-Islam Complex, Mumbai 400061

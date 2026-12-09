@@ -1,16 +1,44 @@
-/* ---------- Wrapper: the form sits inside the hero ---------- */
-.lm-overlay {
-  --lm-green: #0f7b4f;
-  --lm-green-dark: #0a5c3b;
-  --lm-green-light: #e8f6ee;
-  --lm-yellow: #ffc83d;
-  --lm-text: #26332d;
-  --lm-muted: #5d6b64;
+/* =====================================================================
+   LoginModal.css
+   Layout model: the OVERLAY scrolls, the CARD never does.
+   That keeps the close button and top gradient strip attached to the
+   card on short screens (phones in landscape, zoomed UI).
+   ===================================================================== */
 
-  flex: 0 1 390px;
-  width: 100%;
-  max-width: 390px;
-  font-family: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+/* ===== Overlay (dark backdrop over the Home page) ===== */
+.lm-overlay {
+  /* design tokens */
+  --lm-navy: #0a1f4d;
+  --lm-blue: #1565c0;
+  --lm-green: #1f8f2e;
+  --lm-green-dark: #167a24;
+  --lm-muted: #5b6b86;
+  --lm-line: #c9dcee;
+  --lm-field: #f5f9ff;
+  --lm-tint: #eaf3fc;
+  --lm-tint-hover: #d8e8f8;
+
+  /* fluid sizing tokens */
+  --lm-pad: clamp(20px, 5vw, 36px); /* card side padding */
+  --lm-radius: clamp(22px, 4vw, 28px);
+  --lm-control-h: 3rem; /* ~48px: comfortable touch target */
+
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex; /* card uses margin:auto to centre safely */
+  /* safe-area aware gutter (notches, home indicator) */
+  padding: max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  overflow-y: auto; /* the overlay scrolls, not the card */
+  overscroll-behavior: contain; /* no scroll chaining to the page */
+  background: rgba(10, 31, 77, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  animation: lm-fade 0.2s ease;
 }
 
 .lm-overlay *,
@@ -19,118 +47,163 @@
   box-sizing: border-box;
 }
 
-/* ---------- Card ---------- */
+/* ===== Card ===== */
 .lm-modal {
+  position: relative;
   width: 100%;
-  overflow: hidden;
-  color: var(--lm-text);
-  background: #edf7f1;
-  border-radius: 18px;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  max-width: 28rem; /* 448px */
+  margin: auto; /* centres both axes, and top-aligns (no clipping) when taller than the viewport */
+  padding: clamp(30px, 5vw, 36px) var(--lm-pad); /* equal bottom padding now that the footer is gone */
+  overflow: hidden; /* clips strip to the rounded corners */
+  background: #fff;
+  color: var(--lm-navy);
+  border-radius: var(--lm-radius);
+  box-shadow: 0 24px 60px rgba(10, 31, 77, 0.35);
+  animation: lm-pop 0.25s ease;
 }
 
-/* ---------- Header ---------- */
-.lm-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 18px;
-  border-bottom: 1px solid rgba(15, 123, 79, 0.14);
+/* green to blue strip across the top */
+.lm-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--lm-green) 0%, var(--lm-blue) 100%);
+  pointer-events: none;
 }
 
-.lm-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.lm-mark {
+/* ===== Close button ===== */
+.lm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   display: grid;
   place-items: center;
-  flex: 0 0 38px;
-  width: 38px;
-  height: 38px;
-  color: #fff;
-  background: var(--lm-green);
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--lm-navy);
+  background: var(--lm-tint);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.lm-heading h2 {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 700;
+/* ===== Brand ===== */
+.lm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-right: 56px; /* keep clear of the close button */
+}
+
+.lm-logo {
+  flex: none; /* never squash the logo */
+  height: clamp(44px, 8vw, 56px);
+  width: auto;
+  display: block;
+}
+
+.lm-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* allow text to wrap instead of overflowing at 320px */
+  padding-left: 12px;
+  border-left: 2px solid var(--lm-green);
   line-height: 1.2;
 }
 
-.lm-heading p {
-  margin: 0;
-  font-size: 0.75rem;
+.lm-brand-name {
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  color: var(--lm-navy);
+}
+
+.lm-brand-tag {
+  font-size: clamp(0.68rem, 2vw, 0.75rem);
+  font-weight: 600;
+  color: var(--lm-green);
+}
+
+/* ===== Heading ===== */
+.lm-title {
+  margin: clamp(18px, 4vw, 24px) 0 6px;
+  font-size: clamp(1.6rem, 5vw, 2rem); /* fluid type: no breakpoint needed */
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--lm-navy);
+}
+
+.lm-sub {
+  margin: 0 0 22px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-wrap: pretty;
   color: var(--lm-muted);
 }
 
-.lm-toggle:focus-visible,
-.lm-submit:focus-visible,
-.lm-forgot:focus-visible,
-.lm-link:focus-visible {
-  outline: 3px solid var(--lm-green-dark); /* visible on the light card */
-  outline-offset: 2px;
+.lm-hms {
+  font-weight: 700;
+  color: var(--lm-green);
 }
 
-/* ---------- Form ---------- */
-.lm-body {
-  padding: 16px 18px;
-}
-
+/* ===== Form ===== */
 .lm-field {
+  margin-bottom: 16px;
+}
+
+.lm-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lm-navy);
+}
+
+.lm-input-wrap {
   position: relative;
-  margin-bottom: 10px;
 }
 
-.lm-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.lm-field input {
+/* single-class selector: no specificity fights with .lm-input-wrap */
+.lm-input {
   width: 100%;
-  height: 48px;
+  height: var(--lm-control-h);
   padding: 0 16px;
   font: inherit;
-  font-size: 16px;
-  color: var(--lm-text);
+  font-size: 16px; /* stops iOS zoom on focus */
+  color: var(--lm-navy);
+  background: var(--lm-field);
+  border: 1.5px solid var(--lm-line);
+  border-radius: 14px;
+  outline: 2px solid transparent; /* still visible in forced-colors mode */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.lm-input::placeholder {
+  color: #6b7c97;
+}
+
+.lm-input:focus {
   background: #fff;
-  border: 1.5px solid transparent;
-  border-radius: 12px;
-  outline: 2px solid transparent; /* still shows in forced-colors mode */
-  box-shadow: 0 3px 10px rgba(15, 123, 79, 0.1);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-color: var(--lm-blue);
+  box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.15);
 }
 
-.lm-field input::placeholder {
-  color: #647269; /* readable contrast on white */
+/* room for the eye button */
+.lm-input--has-action {
+  padding-right: 52px;
 }
 
-.lm-field input:focus {
-  border-color: var(--lm-green);
-  box-shadow: 0 0 0 4px rgba(15, 123, 79, 0.14);
-}
-
-/* Password field leaves room for the eye button */
-.lm-field input#lm-password {
-  padding-right: 50px;
-}
-
-/* Keep Chrome autofill white instead of blue */
-.lm-field input:-webkit-autofill,
-.lm-field input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
-  -webkit-text-fill-color: var(--lm-text);
-  caret-color: var(--lm-text);
+/* keep Chrome autofill light instead of yellow/blue */
+.lm-input:-webkit-autofill,
+.lm-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #f5f9ff inset;
+  -webkit-text-fill-color: var(--lm-navy);
+  caret-color: var(--lm-navy);
 }
 
 .lm-toggle {
@@ -146,88 +219,216 @@
   color: var(--lm-muted);
   background: transparent;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 }
 
-.lm-toggle:hover {
-  color: var(--lm-green);
-  background: var(--lm-green-light);
+/* ===== Remember me + Forgot password ===== */
+.lm-row {
+  display: flex;
+  flex-wrap: wrap; /* stacks gracefully on very narrow screens */
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  margin: 2px 0 18px;
+}
+
+.lm-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px; /* touch target */
+  font-size: 0.95rem;
+  color: var(--lm-navy);
+  cursor: pointer;
+}
+
+.lm-remember input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--lm-green);
+  cursor: pointer;
 }
 
 .lm-forgot {
-  display: block;
-  margin: 6px 0 8px;
-  padding: 4px 0;
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-align: center;
-  color: var(--lm-green);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* touch target */
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--lm-blue);
   text-decoration: none;
 }
 
-.lm-forgot:hover {
-  color: var(--lm-green-dark);
-  text-decoration: underline;
-}
-
+/* ===== Login button ===== */
 .lm-submit {
   width: 100%;
-  height: 48px;
+  height: 3.375rem; /* 54px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--lm-green), var(--lm-green-dark));
+  background: linear-gradient(180deg, #2aa23a 0%, #167a24 100%);
   border: 0;
-  border-bottom: 3px solid rgba(255, 200, 61, 0.9);
-  border-radius: 12px;
+  border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(15, 123, 79, 0.3);
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 8px 20px rgba(31, 143, 46, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-.lm-submit:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(15, 123, 79, 0.38);
-}
-
-.lm-submit:active {
+.lm-submit:active:not(:disabled) {
   transform: translateY(0);
 }
 
-/* ---------- Footer ---------- */
-.lm-footer {
-  padding: 13px 18px 14px;
-  font-size: 0.8rem;
+/* loading / disabled state (prevents double submit) */
+.lm-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  box-shadow: none;
+}
+
+/* ===== New patient? Register here (sits under the Login button) ===== */
+.lm-help {
+  margin: 16px 0 0;
+  font-size: 0.95rem;
   text-align: center;
   color: var(--lm-muted);
-  border-top: 1px solid rgba(15, 123, 79, 0.14);
 }
 
 .lm-link {
-  font-weight: 600;
+  display: inline-block;
+  padding: 6px 2px; /* bigger tap area without moving the layout */
+  font-weight: 700;
   color: var(--lm-green);
   text-decoration: none;
 }
 
-.lm-link:hover {
-  color: var(--lm-green-dark);
-  text-decoration: underline;
-}
+/* ===== Hover: only on devices that can actually hover ===== */
+@media (hover: hover) and (pointer: fine) {
+  .lm-close:hover {
+    background: var(--lm-tint-hover);
+    transform: rotate(90deg);
+  }
 
-/* ---------- Tablet + mobile: hero stacks vertically ---------- */
-@media (max-width: 900px) {
-  .lm-overlay {
-    flex: none; /* in a column, a 390px flex-basis would become a height */
-    max-width: 440px;
+  .lm-toggle:hover {
+    color: var(--lm-blue);
+    background: var(--lm-tint);
+  }
+
+  .lm-forgot:hover {
+    text-decoration: underline;
+  }
+
+  .lm-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(31, 143, 46, 0.45);
+  }
+
+  .lm-link:hover {
+    color: var(--lm-green-dark);
+    text-decoration: underline;
   }
 }
 
+/* ===== Keyboard focus ===== */
+.lm-close:focus-visible,
+.lm-toggle:focus-visible,
+.lm-submit:focus-visible,
+.lm-forgot:focus-visible,
+.lm-link:focus-visible,
+.lm-remember input:focus-visible {
+  outline: 3px solid var(--lm-blue);
+  outline-offset: 3px;
+}
+
+/* ===== Animations ===== */
+@keyframes lm-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lm-pop {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Small phones (<= 480px): tighter chrome ===== */
+@media (max-width: 480px) {
+  .lm-overlay {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .lm-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+/* ===== Tablet and up (>= 768px): roomier card ===== */
+@media (min-width: 768px) {
+  .lm-modal {
+    max-width: 30rem; /* 480px */
+  }
+
+  .lm-sub {
+    margin-bottom: 26px;
+  }
+}
+
+/* ===== Desktop (>= 1200px) ===== */
+@media (min-width: 1200px) {
+  .lm-modal {
+    max-width: 31rem; /* 496px */
+  }
+}
+
+/* ===== Short viewports (landscape phones, small laptops) ===== */
+@media (max-height: 700px) {
+  .lm-overlay {
+    --lm-control-h: 2.75rem; /* 44px */
+  }
+
+  .lm-title {
+    margin-top: 14px;
+  }
+
+  .lm-sub {
+    margin-bottom: 14px;
+  }
+
+  .lm-field {
+    margin-bottom: 12px;
+  }
+
+  .lm-help {
+    margin-top: 10px;
+  }
+}
+
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
-  .lm-overlay * {
-    transition: none !important;
+  .lm-overlay,
+  .lm-modal {
+    animation: none;
+  }
+
+  .lm-close,
+  .lm-submit,
+  .lm-input,
+  .lm-toggle {
+    transition: none;
+  }
+
+  .lm-close:hover,
+  .lm-submit:hover {
+    transform: none;
   }
 }

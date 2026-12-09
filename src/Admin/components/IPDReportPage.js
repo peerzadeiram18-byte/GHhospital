@@ -432,11 +432,11 @@ const handlePrint = () => {
           <div class="header">
 
             <div class="hospital-title">
-              Dr. M.I. Jamkhanawala Tibbia Medical College
+              Kloud Hospital Systems
             </div>
 
             <div class="hospital-sub">
-              Haji Abdul Razzak Kalsekar Tibbia Hospital
+              Kloud Hospital Systems
             </div>
 
             <div class="hospital-sub">

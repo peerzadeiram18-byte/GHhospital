@@ -1,333 +1,405 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import {
-  Cross,
   User,
-  Users,
+  LogIn,
   Menu,
   X,
-  ArrowRight,
+  UserCog,
+  Stethoscope,
   Pill,
-  FlaskConical,
-  CalendarDays,
+  HeartPulse,
+  Users,
+  Microscope,
+  MoreHorizontal,
+  ClipboardList,
   BedDouble,
+  Scissors,
+  Bed,
+  FileText,
+  FlaskConical,
   ShieldCheck,
-  Package,
+  Receipt,
   BarChart3,
-  MapPin,
-  Phone,
+  CalendarCheck,
+  Settings,
+  TrendingUp,
+  Gauge,
+  Coins,
+  Cloud,
+  Headset,
   Mail,
+  Phone,
+  Globe,
 } from "lucide-react";
 import "./Home.css";
+import heroImage from "../../assets/heroImage.png";
+import logoIcon from "../../assets/logo-icon (1).png";
 import LoginModal from "./LoginModal";
-import doctorImg from "../../assets/Doctor.png";
-import nurseImg from "../../assets/Nurse.png";
-import receptionistImg from "../../assets/Receptionist.png";
-import pharmacistImg from "../../assets/pharmacist.png";
-import labTechnicianImg from "../../assets/labtechnician.png";
-import adminImg from "../../assets/admin.png";
 
-const NAV_LINKS = [
-  { label: "Home", target: "home" },
-  { label: "Roles", target: "roles" },
-  { label: "Departments", target: "modules" },
-  { label: "About", target: "how-it-works" },
-  { label: "Contact", target: "contact" },
+/* Nav links scroll to a section id (null = top of page) */
+const navLinks = [
+  { label: "Home", target: null },
+  { label: "Roles", target: "hm-roles" },
+  { label: "Departments", target: "hm-modules" },
+  { label: "About", target: "hm-benefits" },
+  { label: "Contact", target: "hm-contact" },
 ];
 
-const STATS = [
-  { value: "24,580+", label: "Patients" },
-  { value: "350+", label: "Beds" },
-  { value: "₹18.5L+", label: "Billing" },
-  { value: "12", label: "Departments" },
-  { value: "120+", label: "Doctors" },
+const roles = [
+  { label: "Admin", icon: UserCog },
+  { label: "Doctor", icon: Stethoscope },
+  { label: "Pharmacist", icon: Pill },
+  { label: "Nurse", icon: HeartPulse },
+  { label: "Staff", icon: Users },
+  { label: "Pathologist", icon: Microscope },
+  { label: "& More", icon: MoreHorizontal },
 ];
 
-const ROLES = [
-  { image: doctorImg, name: "Doctor", desc: "Provide the best care for your patients." },
-  { image: nurseImg, name: "Nurse", desc: "Care and support with confidence." },
-  { image: receptionistImg, name: "Receptionist", desc: "Welcome and assist patients." },
-  { image: pharmacistImg, name: "Pharmacist", desc: "Manage medicines and prescriptions." },
-  { image: labTechnicianImg, name: "Lab Technician", desc: "Conduct tests and share results." },
-  { image: adminImg, name: "Admin", desc: "Manage hospital operations." },
+const modules = [
+  { label: "OPD Management", icon: ClipboardList },
+  { label: "IPD Management", icon: BedDouble },
+  { label: "OT Management", icon: Scissors },
+  { label: "Bed Management", icon: Bed },
+  { label: "Electronic Medical Records", tag: "(EMR)", icon: FileText },
+  { label: "Pharmacy & Inventory Management", icon: Pill },
+  { label: "Laboratory / Pathology", tag: "(LIS)", icon: FlaskConical },
+  { label: "Insurance Management", icon: ShieldCheck },
+  { label: "Billing & Finance", icon: Receipt },
+  { label: "Reporting & Analysis", icon: BarChart3 },
+  { label: "Appointments & Scheduling", icon: CalendarCheck },
+  { label: "System & User Management", icon: Settings },
 ];
 
-const MODULES = [
-  { icon: Users, name: "Patient Registration", desc: "Register and manage patient records." },
-  { icon: CalendarDays, name: "Appointments / OPD", desc: "Book and track doctor visits." },
-  { icon: BedDouble, name: "IPD & Bed Management", desc: "Admissions, wards and bed status." },
-  { icon: Pill, name: "Pharmacy", desc: "Medicines, stock and prescriptions." },
-  { icon: FlaskConical, name: "Laboratory", desc: "Test orders and reports." },
-  { icon: ShieldCheck, name: "Billing & Insurance", desc: "Invoices, payments and claims." },
-  { icon: Package, name: "Inventory", desc: "Track supplies and equipment." },
-  { icon: BarChart3, name: "Reports & Analytics", desc: "Real-time insights and dashboards." },
+const benefits = [
+  {
+    icon: Settings,
+    before: "End-to-end ",
+    strong: "Hospital Operations",
+    after: " on a Unified Platform",
+  },
+  {
+    icon: TrendingUp,
+    before: "Improves ",
+    strong: "Operational Efficiency &",
+    after: " Patient Care",
+  },
+  {
+    icon: ShieldCheck,
+    before: "Accurate, ",
+    strong: "Secure & Role-based Access",
+    after: "",
+  },
+  {
+    icon: Gauge,
+    before: "",
+    strong: "Real-time Information",
+    after: " & Better Utilisation of Resources (Beds, OT, IPD, OPD)",
+  },
+  {
+    icon: Coins,
+    before: "Greater ",
+    strong: "Financial Control & Cost Optimisation",
+    after: "",
+  },
+  {
+    icon: Cloud,
+    before: "",
+    strong: "Scalable, Customisable",
+    after: " & Future-ready (Cloud & On-premise)",
+  },
 ];
 
-const STEPS = [
-  { title: "Register", desc: "Create your hospital account." },
-  { title: "Manage", desc: "Handle patients and resources." },
-  { title: "Track", desc: "Monitor progress in real time." },
-  { title: "Grow", desc: "Improve care and efficiency." },
+const contacts = [
+  {
+    name: "Mr. Sautik",
+    email: "Sautik@kloudinnovisionz.com",
+    phone: "+91 70458 06834",
+  },
+  {
+    name: "Mr. Fayez Shaikh",
+    email: "Fayez@kloudinnovisionz.com",
+    phone: "+91 91372 83155",
+  },
 ];
 
-function Logo({ light = false }) {
-  return (
-    <div className={`cc-logo ${light ? "cc-logo-light" : ""}`}>
-      <span className="cc-logo-mark">
-        <Cross size={20} strokeWidth={2.5} />
-      </span>
-      <span className="cc-logo-text">
-        CareCure
-        <br />
-        Hospital
-      </span>
+const Brand = ({ large = false }) => (
+  <div className={`hm-brand ${large ? "hm-brand-lg" : ""}`}>
+    <img src={logoIcon} alt="Kloud InnovisionZ logo" className="hm-brand-logo" />
+    <div className="hm-brand-text">
+      <span className="hm-brand-name">Kloud InnovisionZ</span>
+      <span className="hm-brand-tag">Transforming Client's Vision</span>
     </div>
-  );
-}
+  </div>
+);
 
-function Home() {
+const Home = () => {
+  const [active, setActive] = useState("Home");
+  const [showLogin, setShowLogin] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const [active, setActive] = useState("home");
+  const closeLogin = useCallback(() => setShowLogin(false), []);
 
-  // Highlight the nav link of the section currently in view
-  useEffect(() => {
-    const onScroll = () => {
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      let current = "home";
-      // The last section whose top has passed mid-screen wins (page order matters)
-      ["roles", "modules", "how-it-works"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight / 2) current = id;
-      });
-      setActive(atBottom ? "contact" : current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Close the mobile menu when the window grows to desktop width
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth > 900) setMenuOpen(false);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  const scrollBehavior = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-
-  const scrollToSection = (id) => {
-    if (id === "home") {
-      window.scrollTo({ top: 0, behavior: scrollBehavior() });
-    } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+  const goTo = (link) => {
+    setActive(link.label);
+    setMenuOpen(false);
+    if (!link.target) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
-    setMenuOpen(false);
+    document
+      .getElementById(link.target)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // The login form is always visible, so Login buttons scroll to it and focus the email field
-  const handleLogin = () => {
-    setMenuOpen(false);
-    const email = document.getElementById("lm-email");
-    // On phones the form sits below the headline, so scroll to the field itself
-    email?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
-    email?.focus({ preventScroll: true });
-  };
+  /* Highlight the nav link of the section currently in view */
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return undefined;
+
+    const byId = {};
+    navLinks.forEach((l) => {
+      if (l.target) byId[l.target] = l.label;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(byId[entry.target.id]);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
+    Object.keys(byId).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    const onScroll = () => {
+      if (window.scrollY < 120) setActive("Home");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  /* Close the mobile menu with Escape */
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
-    <div className="cc-home">
-      {/* 1. NAVBAR */}
-      <header className="cc-nav" id="home">
-        <div className="cc-nav-inner">
-          <button
-            type="button"
-            className="cc-logo-btn"
-            onClick={() => scrollToSection("home")}
-            aria-label="CareCure Hospital home"
-          >
-            <Logo />
-          </button>
+    <div className="hm-page">
+      {/* ---------- 1. NAVBAR (sticky, above the hero) ---------- */}
+      <div className="hm-nav-wrap">
+        <header className="hm-nav">
+          <Brand />
 
-          <nav className={`cc-nav-links ${menuOpen ? "open" : ""}`}>
-            {NAV_LINKS.map((link) => (
+          <nav
+            id="hm-menu"
+            className={`hm-nav-links ${menuOpen ? "is-open" : ""}`}
+            aria-label="Primary"
+          >
+            {navLinks.map((link) => (
               <button
-                type="button"
                 key={link.label}
-                className="cc-nav-link"
-                aria-current={active === link.target ? "true" : undefined}
-                onClick={() => scrollToSection(link.target)}
+                type="button"
+                className="hm-nav-link"
+                aria-current={active === link.label ? "page" : undefined}
+                onClick={() => goTo(link)}
               >
                 {link.label}
               </button>
             ))}
           </nav>
 
-          <div className="cc-nav-actions">
+          <div className="hm-nav-actions">
             <button
               type="button"
-              className="cc-hamburger"
-              onClick={() => setMenuOpen((o) => !o)}
+              className="hm-login-btn"
+              aria-haspopup="dialog"
+              onClick={() => setShowLogin(true)}
+            >
+              <LogIn size={20} />
+              <span>Login</span>
+            </button>
+
+            <button
+              type="button"
+              className="hm-burger"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
+              aria-controls="hm-menu"
+              onClick={() => setMenuOpen((v) => !v)}
             >
-              {menuOpen ? <X size={26} /> : <Menu size={26} />}
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
-      {/* 2. HERO */}
-      <section className="cc-hero">
-        <div className="cc-hero-inner">
-        <div className="cc-hero-content">
-          <h1>
-            Smarter care,
-            <br />
-            <span className="cc-accent">simpler</span> hospital
-            <br />
-            management
-          </h1>
-          <p>Advanced solutions for modern hospitals.</p>
-          <div className="cc-hero-buttons">
-            <button
-              type="button"
-              className="cc-btn cc-btn-outline"
-              onClick={() => scrollToSection("roles")}
-            >
-              Learn More <ArrowRight size={16} />
-            </button>
+      {/* ---------- 2. HERO (two columns: text | image) ---------- */}
+      <section className="hm-hero">
+        <div className="hm-hero-grid">
+          <div className="hm-hero-content">
+            <Brand large />
+            <h1 className="hm-hero-title">
+              Hospital
+              <br />
+              Management
+              <br />
+              System <span className="hm-hms">(HMS)</span>
+            </h1>
+            <p className="hm-hero-sub">
+              A Comprehensive, Role-based Hospital ERP for Modern Healthcare
+            </p>
           </div>
-        </div>
 
-        <LoginModal />
+          <div className="hm-hero-visual">
+            <img
+              src={heroImage}
+              alt="Hospital building with HMS dashboard on laptop and tablet"
+              className="hm-hero-img"
+            />
+          </div>
         </div>
       </section>
 
-      {/* 3. STATISTICS */}
-      <section className="cc-stats" aria-label="Hospital statistics">
-        <div className="cc-stats-inner">
-          {STATS.map((s) => (
-            <div className="cc-stat" key={s.label}>
-              <strong>{s.value}</strong>
-              <span>{s.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. ROLES */}
-      <section className="cc-section cc-roles" id="roles">
-        <div className="cc-container">
-          <h2 className="cc-title">
-            Built for the way <span className="cc-green">hospitals</span> actually work
-          </h2>
-          <div className="cc-roles-grid">
-            {ROLES.map(({ image, name, desc }) => (
-              <article className="cc-role-card" key={name}>
-                <img className="cc-role-avatar" src={image} alt={`${name} at CareCure Hospital`} loading="lazy" />
-                <h3>{name}</h3>
-                <p>{desc}</p>
-              </article>
+      <main className="hm-main">
+        {/* ---------- 3. ROLE STRIP ---------- */}
+        <section className="hm-roles" id="hm-roles">
+          <div className="hm-roles-title">
+            <strong>Role-based Access</strong> for Seamless Operations
+          </div>
+          <ul className="hm-roles-list">
+            {roles.map(({ label, icon: Icon }) => (
+              <li key={label} className="hm-role">
+                <Icon size={34} strokeWidth={1.6} />
+                <span>{label}</span>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </section>
 
-      {/* 5. ERP MODULES */}
-      <section className="cc-section cc-modules" id="modules">
-        <div className="cc-container">
-          <h2 className="cc-title">
-            Everything your hospital needs, in <span className="cc-green">one place</span>
-          </h2>
-          <div className="cc-modules-grid">
-            {MODULES.map(({ icon: Icon, name, desc }) => (
-              <article className="cc-module-card" key={name}>
-                <span className="cc-icon-circle cc-icon-circle-lg">
-                  <Icon size={24} />
-                </span>
-                <div className="cc-module-text">
-                  <h3>{name}</h3>
-                  <p>{desc}</p>
+        {/* ---------- 4. FEATURES + BENEFITS ---------- */}
+        <section className="hm-columns">
+          <div className="hm-features" id="hm-modules">
+            <h2 className="hm-pill-heading">Key Features &amp; Modules</h2>
+            <div className="hm-module-grid">
+              {modules.map(({ label, tag, icon: Icon }) => (
+                <div key={label} className="hm-module">
+                  <Icon size={36} strokeWidth={1.6} />
+                  <span className="hm-module-label">
+                    {label}
+                    {tag && <em className="hm-module-tag">{tag}</em>}
+                  </span>
                 </div>
-              </article>
-            ))}
-          </div>
-
-          {/* 6. HOW IT WORKS */}
-          <div className="cc-how" id="how-it-works">
-            <h2 className="cc-title cc-title-sm">How It Works</h2>
-            <div className="cc-steps">
-              {STEPS.map((step, i) => (
-                <React.Fragment key={step.title}>
-                  <div className="cc-step">
-                    <span className="cc-step-num">{i + 1}</span>
-                    <div className="cc-step-text">
-                      <strong>{step.title}</strong>
-                      <span>{step.desc}</span>
-                    </div>
-                  </div>
-                  {i < STEPS.length - 1 && <span className="cc-step-line" aria-hidden="true" />}
-                </React.Fragment>
               ))}
             </div>
           </div>
+
+          <div className="hm-benefits" id="hm-benefits">
+            <h2 className="hm-pill-heading">Business Benefits</h2>
+            <ul className="hm-benefit-list">
+              {benefits.map(({ icon: Icon, before, strong, after }) => (
+                <li key={strong} className="hm-benefit">
+                  <span className="hm-benefit-icon">
+                    <Icon size={24} strokeWidth={1.7} />
+                  </span>
+                  <p>
+                    {before}
+                    <strong>{strong}</strong>
+                    {after}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      {/* ---------- 5. FOOTER ---------- */}
+      <footer className="hm-footer" id="hm-contact">
+        <svg
+          className="hm-wave"
+          viewBox="0 0 1440 140"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="hmWaveBlue" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#0b4a96" />
+              <stop offset="55%" stopColor="#1b8bd0" />
+              <stop offset="100%" stopColor="#1565c0" />
+            </linearGradient>
+            <linearGradient id="hmWaveGreen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#1f8f2e" />
+              <stop offset="100%" stopColor="#8bd23c" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 140 L0 120 C400 130 800 100 1100 60 C1250 40 1360 10 1440 0 L1440 140 Z"
+            fill="url(#hmWaveGreen)"
+          />
+          <path
+            d="M0 140 L0 70 C260 20 560 20 860 70 C1120 112 1300 100 1440 70 L1440 140 Z"
+            fill="url(#hmWaveBlue)"
+          />
+          <path
+            d="M0 140 L0 105 C300 70 600 80 900 112 C1120 134 1300 128 1440 108 L1440 140 Z"
+            fill="#0a3f86"
+          />
+        </svg>
+
+        <div className="hm-footer-inner">
+          <div className="hm-sales">
+            <Headset size={54} strokeWidth={1.4} />
+            <div>
+              <h3>Sales Team</h3>
+              <p>Get in touch for a demo or proposal.</p>
+            </div>
+          </div>
+
+          {contacts.map((c) => (
+            <div key={c.email} className="hm-contact">
+              <div className="hm-contact-row hm-contact-name">
+                <User size={22} />
+                <span>{c.name}</span>
+              </div>
+              <div className="hm-contact-row">
+                <Mail size={20} />
+                <a href={`mailto:${c.email}`}>{c.email}</a>
+              </div>
+              <div className="hm-contact-row hm-contact-phone">
+                <Phone size={20} />
+                <a href={`tel:${c.phone.replace(/\s/g, "")}`}>{c.phone}</a>
+              </div>
+            </div>
+          ))}
         </div>
-      </section>
 
-      {/* 7. CTA BANNER */}
-      <section className="cc-cta">
-        <div className="cc-cta-inner">
-          <Users size={44} className="cc-cta-icon" />
-          <span className="cc-cta-divider" aria-hidden="true" />
-          <h2>Doctors and staff, sign in to your workspace</h2>
-          <button type="button" className="cc-btn cc-btn-primary cc-btn-lg" onClick={handleLogin}>
-            <User size={18} /> Login
-          </button>
+        <div className="hm-website-row">
+          <a
+            className="hm-website"
+            href="https://www.kloudinnovisionz.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Globe size={26} />
+            <span>www.kloudinnovisionz.com</span>
+          </a>
         </div>
-      </section>
-
-      {/* 8. FOOTER */}
-      <footer className="cc-footer" id="contact">
-        <div className="cc-footer-inner">
-          <div className="cc-footer-brand">
-            <Logo light />
-          </div>
-
-          <div className="cc-footer-item">
-            <MapPin size={22} />
-            <span>
-              123 Health Park, Medical City,
-              <br />
-              Pune - 411001
-            </span>
-          </div>
-
-          <div className="cc-footer-item">
-            <Phone size={22} />
-            <a href="tel:+919876543210">+91 98765 43210</a>
-          </div>
-
-          <div className="cc-footer-item">
-            <Mail size={22} />
-            <a href="mailto:info@carecurehospital.com">info@carecurehospital.com</a>
-          </div>
-
-          <div className="cc-footer-links">
-            <a href="#privacy" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
-            <a href="#terms" onClick={(e) => e.preventDefault()}>Terms of Service</a>
-            <a href="#support" onClick={(e) => e.preventDefault()}>Support</a>
-          </div>
-        </div>
-        <p className="cc-copyright">
-          © {new Date().getFullYear()} CareCure Hospital. All rights reserved.
-        </p>
       </footer>
 
+      {/* ---------- 6. LOGIN POPUP ---------- */}
+      <LoginModal isOpen={showLogin} onClose={closeLogin} />
     </div>
   );
-}
+};
 
 export default Home;

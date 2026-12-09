@@ -1,0 +1,381 @@
+/* Create Sonography form. All classes use the "cs-" prefix.
+   Colors match SonographyDashboard.css
+
+   Responsive strategy: container queries (not viewport media queries),
+   because the form lives beside a sidebar - the space it actually has
+   is the dashboard content area, not the window width.
+     > 640px   two-column card (desktop + tablet)
+     <= 640px  single column, full-width Save (mobile)
+*/
+
+.cs-container {
+  --cs-primary: #087f5b;
+  --cs-primary-dark: #064e3b;
+  --cs-primary-light: #e5f4ee;
+  --cs-text-dark: #243b36;
+  --cs-text-muted: #6f7f79;
+  --cs-border: #d6e2dc;
+  --cs-border-hover: #b4cfc3;
+  --cs-field-bg: #f8faf9;
+  --cs-ring: rgba(8, 127, 91, 0.18);
+  --cs-radius: 10px;
+
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--cs-text-dark);
+
+  /* lets the @container rules below react to this box's own width */
+  container: cs / inline-size;
+}
+
+.cs-container *,
+.cs-container *::before,
+.cs-container *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+.cs-header {
+  margin-bottom: 20px;
+}
+
+.cs-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(19px, 1.6vw + 14px, 24px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cs-text-dark);
+}
+
+.cs-header p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--cs-text-muted);
+}
+
+/* ---------- Form = card + 2-col grid ---------- */
+.cs-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  padding: clamp(16px, 4cqi, 32px);
+  background: #ffffff;
+  border: 1px solid #e7eeea;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(6, 40, 30, 0.04), 0 8px 24px rgba(6, 40, 30, 0.05);
+}
+
+.cs-full {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Section headings ---------- */
+.cs-section {
+  margin: 0;
+  padding-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cs-section::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e7eeea;
+}
+
+/* the first heading doesn't need the extra top space */
+.cs-form > .cs-section:first-child {
+  padding-top: 0;
+}
+
+/* ---------- Field wrapper ---------- */
+.cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0; /* lets grid children shrink instead of overflowing */
+}
+
+.cs-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cs-text-dark);
+}
+
+.cs-req {
+  margin-left: 2px;
+  color: #d9480f;
+}
+
+/* ---------- Native controls ----------
+   Targeted with .cs-control (NOT ".cs-field input") so the styles can
+   never leak into react-select's internal <input>. */
+.cs-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cs-text-dark);
+  background-color: var(--cs-field-bg);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cs-control::placeholder {
+  color: #9aa8a2;
+}
+
+.cs-control:hover {
+  border-color: var(--cs-border-hover);
+}
+
+.cs-control:focus,
+.cs-control:focus-visible {
+  background-color: #ffffff;
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-ring);
+}
+
+/* Only flag invalid after the user has interacted (placeholder-shown trick) */
+.cs-control:user-invalid {
+  border-color: #d9480f;
+}
+
+/* ---------- <select>: consistent custom arrow ---------- */
+select.cs-control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2384928d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+/* ---------- datetime-local: Safari/iOS render fixes ---------- */
+input[type="datetime-local"].cs-control {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;          /* iOS gives it inline-flex sizing otherwise */
+  text-align: left;
+  min-width: 0;
+}
+
+input[type="datetime-local"].cs-control::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.4em;       /* stops iOS collapsing the empty value row */
+}
+
+input[type="datetime-local"].cs-control::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+input[type="datetime-local"].cs-control::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* ---------- number input: hide spinners ---------- */
+input[type="number"].cs-control {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"].cs-control::-webkit-outer-spin-button,
+input[type="number"].cs-control::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---------- textarea ---------- */
+textarea.cs-control {
+  min-height: 104px;
+  resize: vertical;
+}
+
+/* ---------- Cost field with ₹ prefix ---------- */
+.cs-prefix {
+  position: relative;
+}
+
+.cs-prefix-symbol {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cs-text-muted);
+  pointer-events: none;
+}
+
+.cs-prefix .cs-control {
+  padding-left: 32px;
+}
+
+/* ---------- react-select (Manual Charge) ----------
+   Prefixed with .cs-form so these win over react-select's own styles */
+.cs-form .cs-select__control {
+  min-height: 46px;
+  background: var(--cs-field-bg);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  box-shadow: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.cs-form .cs-select__control:hover {
+  border-color: var(--cs-border-hover);
+}
+
+.cs-form .cs-select__control--is-focused,
+.cs-form .cs-select__control--is-focused:hover,
+.cs-form .cs-select__control--menu-is-open {
+  background: #ffffff;
+  border-color: var(--cs-primary);
+  box-shadow: 0 0 0 3px var(--cs-ring);
+}
+
+.cs-form .cs-select__value-container {
+  padding: 0 14px;
+}
+
+.cs-form .cs-select__placeholder {
+  color: #9aa8a2;
+}
+
+.cs-form .cs-select__single-value,
+.cs-form .cs-select__input-container {
+  color: var(--cs-text-dark);
+}
+
+.cs-form .cs-select__indicator-separator {
+  display: none;
+}
+
+.cs-form .cs-select__indicator {
+  color: #9aa8a2;
+}
+
+.cs-form .cs-select__indicator:hover {
+  color: var(--cs-primary);
+}
+
+.cs-form .cs-select__menu {
+  z-index: 20;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  box-shadow: 0 12px 28px rgba(6, 40, 30, 0.14);
+}
+
+.cs-form .cs-select__menu-list {
+  padding: 4px;
+}
+
+.cs-form .cs-select__option {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--cs-text-dark);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cs-form .cs-select__option--is-focused {
+  background: var(--cs-primary-light);
+}
+
+.cs-form .cs-select__option--is-selected {
+  background: var(--cs-primary);
+  color: #ffffff;
+}
+
+/* ---------- Save button ---------- */
+.cs-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid #e7eeea;
+}
+
+.cs-submit {
+  min-height: 48px;
+  min-width: 160px;
+  margin-top: 16px;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--cs-primary);
+  border: none;
+  border-radius: var(--cs-radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.cs-submit:hover {
+  background: var(--cs-primary-dark);
+  box-shadow: 0 6px 16px rgba(8, 127, 91, 0.28);
+}
+
+.cs-submit:active {
+  transform: translateY(1px);
+}
+
+.cs-submit:focus-visible {
+  outline: 3px solid #7ee0b9;
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile: single column (container narrower than 640px) ---------- */
+@container cs (max-width: 640px) {
+  .cs-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .cs-control {
+    font-size: 16px; /* stops iOS zooming into the field */
+  }
+
+  .cs-form .cs-select__control {
+    font-size: 16px;
+  }
+
+  .cs-actions {
+    justify-content: stretch;
+  }
+
+  .cs-submit {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-container *,
+  .cs-container *::before,
+  .cs-container *::after {
+    transition: none !important;
+  }
+}

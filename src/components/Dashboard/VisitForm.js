@@ -190,8 +190,8 @@ const VisitForm = () => {
         <body>
           <div class="header">
             <h3>Anjuman-I-Islam's</h3>
-            <h4>Dr. M.I. Jamkhanawala Tibbia Unani Medical College &</h4>
-            <h4>Haji Abdul Razzak Kalsekar Tibbia Hospital</h4>
+            <h4>Kloud Hospital Systems &</h4>
+            <h4>Kloud Hospital Systems</h4>
               <h6> Anjuman-I-Islam Complex, Yari Road, Versova, Andheri(W), Mumbai 400 061.</h6>
           <h6> Telefax: 26351188, Tel.: 26361199 </h6>
           </div>
@@ -260,8 +260,8 @@ const VisitForm = () => {
         <body>
           <div class="header">
             <h3>Anjuman-I-Islam's</h3>
-            <h4>Dr. M.I. Jamkhanawala Tibbia Unani Medical College &</h4>
-            <h4>Haji Abdul Razzak Kalsekar Tibbia Hospital</h4>
+            <h4>Kloud Hospital Systems &</h4>
+            <h4>Kloud Hospital Systems</h4>
           <h6> Anjuman-I-Islam Complex, Yari Road, Versova, Andheri(W), Mumbai 400 061.</h6>
           <h6> Telefax: 26351188, Tel.: 26361199 </h6>
 

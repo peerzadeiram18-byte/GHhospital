@@ -578,8 +578,8 @@ const MonthlyLabReport = () => {
         </style></head>
         <body><div class="report-container">
           <div class="header">
-            <div class="hospital-title">Dr. M.I. Jamkhanawala Tibbia Medical College</div>
-            <div class="hospital-sub">Haji Abdul Razzak Kalsekar Tibbia Hospital</div>
+            <div class="hospital-title">Kloud Hospital Systems</div>
+            <div class="hospital-sub">Kloud Hospital Systems</div>
             <div class="hospital-sub">Anjuman-I-Islam Complex, Versova, Mumbai</div>
             <div class="report-title">MONTHLY LAB REPORT</div>
           </div>

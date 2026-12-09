@@ -1,253 +1,205 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
-import { toast, ToastContainer } from "react-toastify";
-import Select from "react-select";
+// import React, { useEffect, useState } from "react";
+// import axios from "axios";
+// import { toast, ToastContainer } from "react-toastify";
+// import Select from "react-select";
 
-export default function CreateSonography() {
-  const BASE_URL = process.env.REACT_APP_BASE_URL;
-  const token = localStorage.getItem("jwt");
+// export default function CreateSonography() {
+//   const BASE_URL = process.env.REACT_APP_BASE_URL;
+//   const token = localStorage.getItem("jwt");
 
-  const [patients, setPatients] = useState([]);
-  const [doctors, setDoctors] = useState([]);
-
-
-  const [manualItems, setManualItems] = useState([]);
+//   const [patients, setPatients] = useState([]);
+//   const [doctors, setDoctors] = useState([]);
 
 
-
-
-  const [form, setForm] = useState({
-    patientId: "",
-    doctorId:"", 
-    visitId:"",
-    // suggestedBy: "",
-
-
-      // ✅ NEW
-    startDate: "",
-    endDate: "",
+//   const [manualItems, setManualItems] = useState([]);
 
 
 
-    procedureType: "",
-    scanType: "",
-    notes: "",
-    cost: "",
-    paymentStatus: "Unpaid"
-  });
 
-  // ✅ Load patients + doctors
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const [pRes, dRes] = await Promise.all([
-  //         axios.get(`${BASE_URL}/api/receptionist/patients`, {
-  //           headers: { Authorization: `Bearer ${token}` }
-  //         }),
-  //         axios.get(`${BASE_URL}/api/receptionist/doctors`, {
-  //           headers: { Authorization: `Bearer ${token}` }
-  //         })
-  //       ]);
-
-  //       setPatients(pRes.data.patients || []);
-  //       setDoctors(dRes.data.doctors || []);
-
-  //     } catch {
-  //       toast.error("Failed to load data");
-  //     }
-  //   };
-
-  //   fetchData();
-  // }, []);
-
-  useEffect(() => {
-  const fetchData = async () => {
-    try {
-
-      console.log("BASE_URL =>", BASE_URL);
-      console.log("TOKEN =>", token);
-
-      // ✅ Patients API
-      const pRes = await axios.get(
-        `${BASE_URL}/api/receptionist/patients`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      console.log("PATIENT RESPONSE =>", pRes.data);
-
-      // ✅ Doctors API
-      const dRes = await axios.get(
-        `${BASE_URL}/api/receptionist/doctors`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      console.log("DOCTOR RESPONSE =>", dRes.data);
-
-      setPatients(pRes.data.patients || []);
-      setDoctors(dRes.data.doctors || []);
-
-    } catch (err) {
-
-      console.log(
-        "LOAD ERROR =>",
-        err.response?.data || err.message
-      );
-
-      toast.error(
-        err.response?.data?.message || "Failed to load data"
-      );
-    }
-  };
-
-  fetchData();
-}, []);
+//   const [form, setForm] = useState({
+//     patientId: "",
+//     doctorId:"", 
+//     visitId:"",
+//     // suggestedBy: "",
 
 
-  useEffect(() => {
-  const fetchManualItems = async () => {
-    try {
-      const res = await axios.get(`${BASE_URL}/api/billing/manual-charge-items`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-
-      setManualItems(res.data.items || []);
-    } catch {
-      toast.error("Failed to load manual items");
-    }
-  };
-
-  fetchManualItems();
-}, []);
-
-// const [form, setForm] = useState({
-//   patientId: "",
-//   doctorId:"",
-//   visitId:"",
-//   procedureType: "",
-//   scanType: "",
-//   notes: "",
-//   cost: "",
-//   paymentStatus: "Unpaid",
-
-//   // ✅ NEW
-//   manualChargeId: ""
-// });
+//       // ✅ NEW
+//     startDate: "",
+//     endDate: "",
 
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
 
-  // ✅ Submit
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
+//     procedureType: "",
+//     scanType: "",
+//     notes: "",
+//     cost: "",
+//     paymentStatus: "Unpaid"
+//   });
 
+//   // ✅ Load patients + doctors
+//   // useEffect(() => {
+//   //   const fetchData = async () => {
+//   //     try {
+//   //       const [pRes, dRes] = await Promise.all([
+//   //         axios.get(`${BASE_URL}/api/receptionist/patients`, {
+//   //           headers: { Authorization: `Bearer ${token}` }
+//   //         }),
+//   //         axios.get(`${BASE_URL}/api/receptionist/doctors`, {
+//   //           headers: { Authorization: `Bearer ${token}` }
+//   //         })
+//   //       ]);
+
+//   //       setPatients(pRes.data.patients || []);
+//   //       setDoctors(dRes.data.doctors || []);
+
+//   //     } catch {
+//   //       toast.error("Failed to load data");
+//   //     }
+//   //   };
+
+//   //   fetchData();
+//   // }, []);
+
+//   useEffect(() => {
+//   const fetchData = async () => {
 //     try {
-//       await axios.post(`${BASE_URL}/api/sonography`, form, {
+
+//       console.log("BASE_URL =>", BASE_URL);
+//       console.log("TOKEN =>", token);
+
+//       // ✅ Patients API
+//       const pRes = await axios.get(
+//         `${BASE_URL}/api/receptionist/patients`,
+//         {
+//           headers: {
+//             Authorization: `Bearer ${token}`
+//           }
+//         }
+//       );
+
+//       console.log("PATIENT RESPONSE =>", pRes.data);
+
+//       // ✅ Doctors API
+//       const dRes = await axios.get(
+//         `${BASE_URL}/api/receptionist/doctors`,
+//         {
+//           headers: {
+//             Authorization: `Bearer ${token}`
+//           }
+//         }
+//       );
+
+//       console.log("DOCTOR RESPONSE =>", dRes.data);
+
+//       setPatients(pRes.data.patients || []);
+//       setDoctors(dRes.data.doctors || []);
+
+//     } catch (err) {
+
+//       console.log(
+//         "LOAD ERROR =>",
+//         err.response?.data || err.message
+//       );
+
+//       toast.error(
+//         err.response?.data?.message || "Failed to load data"
+//       );
+//     }
+//   };
+
+//   fetchData();
+// }, []);
+
+
+//   useEffect(() => {
+//   const fetchManualItems = async () => {
+//     try {
+//       const res = await axios.get(`${BASE_URL}/api/billing/manual-charge-items`, {
 //         headers: { Authorization: `Bearer ${token}` }
 //       });
 
-//       toast.success("✅ Sonography Created");
-
-//       setForm({
-//         patientId: "",
-//         doctorId: "",
-//         visitId: "",    // (optional but better)
-//         procedureType: "",
-//         scanType: "",
-//         notes: "",
-//         cost: "",
-//         paymentStatus: "Unpaid"
-//       });
-
+//       setManualItems(res.data.items || []);
+//     } catch {
+//       toast.error("Failed to load manual items");
 //     }
-
-//     catch (err) {
-//   console.error("ERROR 👉", err.response?.data || err.message);
-
-//   toast.error(
-//     err.response?.data?.message || "Failed to create sonography"
-//   );
-// }
-    
-//     // catch {
-//     //   toast.error("Failed to create");
-//     // }
 //   };
-const handleSubmit = async (e) => {
-  e.preventDefault();
 
-  try {
-    const payload = {
-      ...form,
-      status: "Completed",
-      report: "Auto Generated Report"
-    };
+//   fetchManualItems();
+// }, []);
 
-    // ✅ optional cleanup
-    if (!payload.manualChargeId) {
-      delete payload.manualChargeId;
-    }
+// // const [form, setForm] = useState({
+// //   patientId: "",
+// //   doctorId:"",
+// //   visitId:"",
+// //   procedureType: "",
+// //   scanType: "",
+// //   notes: "",
+// //   cost: "",
+// //   paymentStatus: "Unpaid",
 
-    await axios.post(`${BASE_URL}/api/sonography`, payload, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
-
-    toast.success("✅ Sonography Auto Completed");
-
-    setForm({
-      patientId: "",
-      doctorId: "",
-      visitId: "",
-      procedureType: "",
-      scanType: "",
+// //   // ✅ NEW
+// //   manualChargeId: ""
+// // });
 
 
-        // ✅ NEW
-      startDate: "",
-      endDate: "",
+//   const handleChange = (e) => {
+//     setForm({ ...form, [e.target.name]: e.target.value });
+//   };
 
-      notes: "",
-      cost: "",
-      paymentStatus: "Unpaid",
-      manualChargeId: ""
-    });
+//   // ✅ Submit
+// //   const handleSubmit = async (e) => {
+// //     e.preventDefault();
 
-  } catch (err) {
-    console.error(err.response?.data || err.message);
-    toast.error("Failed to create sonography");
-  }
-};
+// //     try {
+// //       await axios.post(`${BASE_URL}/api/sonography`, form, {
+// //         headers: { Authorization: `Bearer ${token}` }
+// //       });
 
+// //       toast.success("✅ Sonography Created");
+
+// //       setForm({
+// //         patientId: "",
+// //         doctorId: "",
+// //         visitId: "",    // (optional but better)
+// //         procedureType: "",
+// //         scanType: "",
+// //         notes: "",
+// //         cost: "",
+// //         paymentStatus: "Unpaid"
+// //       });
+
+// //     }
+
+// //     catch (err) {
+// //   console.error("ERROR 👉", err.response?.data || err.message);
+
+// //   toast.error(
+// //     err.response?.data?.message || "Failed to create sonography"
+// //   );
+// // }
+    
+// //     // catch {
+// //     //   toast.error("Failed to create");
+// //     // }
+// //   };
 // const handleSubmit = async (e) => {
 //   e.preventDefault();
 
 //   try {
-//     await axios.post(`${BASE_URL}/api/sonography`, {
-//       ...form,   // 👈 purana data
-
-//       // ✅ YEH ADD KARO
+//     const payload = {
+//       ...form,
 //       status: "Completed",
 //       report: "Auto Generated Report"
+//     };
 
-//     }, {
+//     // ✅ optional cleanup
+//     if (!payload.manualChargeId) {
+//       delete payload.manualChargeId;
+//     }
+
+//     await axios.post(`${BASE_URL}/api/sonography`, payload, {
 //       headers: { Authorization: `Bearer ${token}` }
 //     });
-
-//     // optional cleanup
-// if (!payload.manualChargeId) delete payload.manualChargeId;
-
-// await axios.post(`${BASE_URL}/api/sonography`, payload, {
-//   headers: { Authorization: `Bearer ${token}` }
-// });
 
 //     toast.success("✅ Sonography Auto Completed");
 
@@ -257,12 +209,16 @@ const handleSubmit = async (e) => {
 //       visitId: "",
 //       procedureType: "",
 //       scanType: "",
+
+
+//         // ✅ NEW
+//       startDate: "",
+//       endDate: "",
+
 //       notes: "",
 //       cost: "",
 //       paymentStatus: "Unpaid",
-//       manualChargeId: ""   // ✅ keep this
-
-      
+//       manualChargeId: ""
 //     });
 
 //   } catch (err) {
@@ -271,36 +227,112 @@ const handleSubmit = async (e) => {
 //   }
 // };
 
-//   const handlePatientChange = async (e) => {
-//   const selectedPatientId = e.target.value;
+// // const handleSubmit = async (e) => {
+// //   e.preventDefault();
 
-//   setForm({ ...form, patientId: selectedPatientId });
+// //   try {
+// //     await axios.post(`${BASE_URL}/api/sonography`, {
+// //       ...form,   // 👈 purana data
 
-//   try {
-//     const res = await axios.get(
-//       `${BASE_URL}/api/visits/patient/${selectedPatientId}`,
-//       {
-//         headers: { Authorization: `Bearer ${token}` }
-//       }
-//     );
+// //       // ✅ YEH ADD KARO
+// //       status: "Completed",
+// //       report: "Auto Generated Report"
 
-//     const visit = res.data.visits?.[0];
+// //     }, {
+// //       headers: { Authorization: `Bearer ${token}` }
+// //     });
 
-//     // const visit = res.data[0]; // latest visit
+// //     // optional cleanup
+// // if (!payload.manualChargeId) delete payload.manualChargeId;
 
-//     setForm(prev => ({
-//       ...prev,
-//       patientId: selectedPatientId,
-//       visitId: visit?._id || ""
-//     }));
+// // await axios.post(`${BASE_URL}/api/sonography`, payload, {
+// //   headers: { Authorization: `Bearer ${token}` }
+// // });
 
-//   } catch {
-//     toast.error("Visit fetch failed");
-//   }
-// };
+// //     toast.success("✅ Sonography Auto Completed");
+
+// //     setForm({
+// //       patientId: "",
+// //       doctorId: "",
+// //       visitId: "",
+// //       procedureType: "",
+// //       scanType: "",
+// //       notes: "",
+// //       cost: "",
+// //       paymentStatus: "Unpaid",
+// //       manualChargeId: ""   // ✅ keep this
+
+      
+// //     });
+
+// //   } catch (err) {
+// //     console.error(err.response?.data || err.message);
+// //     toast.error("Failed to create sonography");
+// //   }
+// // };
+
+// //   const handlePatientChange = async (e) => {
+// //   const selectedPatientId = e.target.value;
+
+// //   setForm({ ...form, patientId: selectedPatientId });
+
+// //   try {
+// //     const res = await axios.get(
+// //       `${BASE_URL}/api/visits/patient/${selectedPatientId}`,
+// //       {
+// //         headers: { Authorization: `Bearer ${token}` }
+// //       }
+// //     );
+
+// //     const visit = res.data.visits?.[0];
+
+// //     // const visit = res.data[0]; // latest visit
+
+// //     setForm(prev => ({
+// //       ...prev,
+// //       patientId: selectedPatientId,
+// //       visitId: visit?._id || ""
+// //     }));
+
+// //   } catch {
+// //     toast.error("Visit fetch failed");
+// //   }
+// // };
+
+// // const handlePatientChange = async (e) => {
+// //   const selectedPatientId = e.target.value;
+
+// //   setForm({
+// //     ...form,
+// //     patientId: selectedPatientId
+// //   });
+
+// //   try {
+// //     const res = await axios.get(
+// //       `${BASE_URL}/api/visits/patient/${selectedPatientId}`,
+// //       {
+// //         headers: { Authorization: `Bearer ${token}` }
+// //       }
+// //     );
+
+// //     const visit = res.data.visits?.[0];
+
+// //     setForm(prev => ({
+// //       ...prev,
+// //       patientId: selectedPatientId,
+// //       visitId: visit?._id || ""
+// //     }));
+
+// //   } catch (err) {
+// //     console.error(err);
+// //     toast.error("Visit fetch failed");
+// //   }
+// // };
 
 // const handlePatientChange = async (e) => {
 //   const selectedPatientId = e.target.value;
+
+//   console.log("PATIENT ID:", selectedPatientId);
 
 //   setForm({
 //     ...form,
@@ -315,6 +347,8 @@ const handleSubmit = async (e) => {
 //       }
 //     );
 
+//     console.log("VISIT RESPONSE:", res.data);
+
 //     const visit = res.data.visits?.[0];
 
 //     setForm(prev => ({
@@ -324,315 +358,679 @@ const handleSubmit = async (e) => {
 //     }));
 
 //   } catch (err) {
-//     console.error(err);
+//     console.error("VISIT ERROR:", err.response?.data || err);
 //     toast.error("Visit fetch failed");
 //   }
 // };
 
-const handlePatientChange = async (e) => {
-  const selectedPatientId = e.target.value;
 
-  console.log("PATIENT ID:", selectedPatientId);
+// const manualOptions = manualItems.map(item => ({
+//   value: item._id,
+//   label: `${item.itemName} - ₹${item.defaultPrice}`,
+//   price: item.defaultPrice
+// }));
 
-  setForm({
-    ...form,
-    patientId: selectedPatientId
+
+
+//   return (
+//     <div style={styles.container}>
+//       <h2>Create Sonography</h2>
+
+//       <form onSubmit={handleSubmit} style={styles.form}>
+
+//         {/* Patient */}
+
+
+//         {/* <select
+//   name="patientId"
+//   value={form.patientId}
+//   onChange={(e) => {
+//     const selected = patients.find(p => p._id === e.target.value);
+
+//     setForm({
+//       ...form,
+//       patientId: e.target.value,
+//       visitId: selected?.visitId?._id || ""   // 🔥 IMPORTANT
+//     });
+//   }}
+//   required
+// >
+
+// </select> */}
+//         {/* <select name="patientId" value={form.patientId} onChange={handleChange} required> */}
+//         {/* <select
+//   name="patientId"
+//   value={form.patientId}
+//   onChange={handlePatientChange}
+//   required
+// >
+//           <option value="">Select Patient</option>
+//           {patients.map(p => (
+//             <option key={p._id} value={p.patientId}>
+//   {p.fullName}
+// </option>
+//             // <option key={p._id} value={p._id}>{p.fullName}</option>
+//           ))}
+//         </select> */}
+
+// <select
+//   name="patientId"
+//   value={form.patientId}
+//   onChange={handlePatientChange}
+//   required
+// >
+//   <option value="">Select Patient</option>
+
+//   {patients.map((p) => (
+//     <option key={p._id} value={p._id}>
+//       {p.fullName}
+//     </option>
+//   ))}
+// </select>
+
+//  {/* <select
+//   name="patientId"
+//   value={form.patientId}
+//   onChange={handlePatientChange}
+//   required
+// >
+//   <option value="">Select Patient</option>
+
+//   {patients.map((p) => (
+//     // <option key={p._id} value={p.patientId}>
+//     <option key={p._id} value={p._id}>
+
+//       {p.fullName}
+//     </option>
+//   ))}
+// </select> */}
+
+//         {/* Doctor */}
+
+//         <select name="doctorId" value={form.doctorId} onChange={handleChange} required>
+//   <option value="">Select Doctor</option>
+//   {doctors.map(doc => (
+//     <option key={doc._id} value={doc._id}>
+//       {doc.userId?.name}
+//     </option>
+//   ))}
+// </select>
+
+//         {/* <select name="suggestedBy" value={form.suggestedBy} onChange={handleChange} required>
+//           <option value="">Suggested By Doctor</option>
+//           {doctors.map(doc => (
+//             <option key={doc._id} value={doc._id}>
+//               {doc.userId?.name}
+//             </option>
+//           ))}
+//         </select> */}
+
+//         {/* Procedure */}
+//         <select name="procedureType" value={form.procedureType} onChange={handleChange} required>
+//           <option value="">Select Procedure</option>
+//           <option value="OPD">OPD</option>
+//           <option value="IPD">IPD</option>
+//           <option value="Emergency">Emergency</option>
+//         </select>
+
+//         {/* Scan Type */}
+//         <select name="scanType" value={form.scanType} onChange={handleChange} required>
+//           <option value="">Select Scan Type</option>
+//           <option>USG Abdomen</option>
+//           <option>Pregnancy Scan</option>
+//           <option>Pelvis Scan</option>
+//           <option>Kidney Scan</option>
+//         </select>
+
+
+
+// {/* Start Date */}
+// <input
+//   type="datetime-local"
+//   name="startDate"
+//   value={form.startDate}
+//   onChange={handleChange}
+//   required
+// />
+
+// {/* End Date */}
+// <input
+//   type="datetime-local"
+//   name="endDate"
+//   value={form.endDate}
+//   onChange={handleChange}
+//   required
+// />
+
+
+
+
+
+
+//         {/* ✅ Manual Charge Select */}
+
+
+//         {/* <Select
+//   options={manualOptions}
+//   placeholder="Search & Select Manual Charge"
+//   value={manualOptions.find(opt => opt.value === form.manualChargeId)}
+//   onChange={(selected) => {
+//     setForm({
+//       ...form,
+//       manualChargeId: selected?.value || "",
+//       cost: selected?.price || ""
+//     });
+//   }}
+//   isClearable
+// /> */}
+
+
+// <Select
+//   options={manualOptions}
+//   placeholder="Search & Select Manual Charge"
+//   value={manualOptions.find(opt => opt.value === form.manualChargeId)}
+//   onChange={(selected) => {
+//     setForm({
+//       ...form,
+//       manualChargeId: selected?.value || "",
+//       cost: selected?.price || ""
+//     });
+//   }}
+//   isClearable
+
+//   styles={{
+//     control: (provided) => ({
+//       ...provided,
+//       minHeight: "45px",
+//       border: "1px solid #ccc",
+//       borderRadius: "5px",
+//       boxShadow: "none",
+//       fontSize: "14px"
+//     }),
+
+//     valueContainer: (provided) => ({
+//       ...provided,
+//       padding: "0 10px"
+//     }),
+
+//     input: (provided) => ({
+//       ...provided,
+//       margin: "0px"
+//     }),
+
+//     placeholder: (provided) => ({
+//       ...provided,
+//       color: "#0b0101"
+//     })
+//   }}
+// />
+// {/* <select
+//   name="manualChargeId"
+//   value={form.manualChargeId}
+//   onChange={(e) => {
+//     const selected = manualItems.find(m => m._id === e.target.value);
+
+//     setForm({
+//       ...form,
+//       manualChargeId: e.target.value,
+//       cost: selected?.defaultPrice || ""   // 🔥 auto fill cost
+//     });
+//   }}
+// >
+//   <option value="">Select Manual Charge (optional)</option>
+//   {manualItems.map(item => (
+//     <option key={item._id} value={item._id}>
+//       {item.itemName} - ₹{item.defaultPrice}
+//     </option>
+//   ))}
+// </select> */}
+
+
+
+//         {/* Notes */}
+//         <textarea
+//           name="notes"
+//           placeholder="Notes (optional)"
+//           value={form.notes}
+//           onChange={handleChange}
+//         />
+
+//         {/* Cost */}
+// <input
+//   name="cost"
+//   type="number"
+//   placeholder="Cost"
+//   value={form.cost}
+//   onChange={handleChange}
+// />
+
+// <select
+//   name="paymentStatus"
+//   value={form.paymentStatus}
+//   onChange={handleChange}
+// >
+//   <option value="Unpaid">Unpaid</option>
+//   <option value="Paid">Paid</option>
+//   <option value="Partial">Partial</option>
+// </select>
+
+//         <button type="submit">Save</button>
+//       </form>
+
+//       <ToastContainer />
+//     </div>
+//   );
+// }
+
+// const styles = {
+//   container: {
+//     maxWidth: "500px",
+//     margin: "2rem auto",
+//     padding: "2rem",
+//     background: "#f5f5f5",
+//     borderRadius: "10px"
+//   },
+//   form: {
+//     display: "flex",
+//     flexDirection: "column",
+//     gap: "1rem"
+//   }
+// };
+
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { toast, ToastContainer } from "react-toastify";
+import Select from "react-select";
+
+import "./CreateSonography.css";
+
+export default function CreateSonography() {
+  const BASE_URL = process.env.REACT_APP_BASE_URL;
+  const token = localStorage.getItem("jwt");
+
+  const [patients, setPatients] = useState([]);
+  const [doctors, setDoctors] = useState([]);
+
+  const [manualItems, setManualItems] = useState([]);
+
+  const [form, setForm] = useState({
+    patientId: "",
+    doctorId: "",
+    visitId: "",
+
+    startDate: "",
+    endDate: "",
+
+    procedureType: "",
+    scanType: "",
+    notes: "",
+    cost: "",
+    paymentStatus: "Unpaid"
   });
 
-  try {
-    const res = await axios.get(
-      `${BASE_URL}/api/visits/patient/${selectedPatientId}`,
-      {
-        headers: { Authorization: `Bearer ${token}` }
+  // ✅ Load patients + doctors
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        console.log("BASE_URL =>", BASE_URL);
+        console.log("TOKEN =>", token);
+
+        // ✅ Patients API
+        const pRes = await axios.get(
+          `${BASE_URL}/api/receptionist/patients`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        );
+
+        console.log("PATIENT RESPONSE =>", pRes.data);
+
+        // ✅ Doctors API
+        const dRes = await axios.get(
+          `${BASE_URL}/api/receptionist/doctors`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        );
+
+        console.log("DOCTOR RESPONSE =>", dRes.data);
+
+        setPatients(pRes.data.patients || []);
+        setDoctors(dRes.data.doctors || []);
+      } catch (err) {
+        console.log(
+          "LOAD ERROR =>",
+          err.response?.data || err.message
+        );
+
+        toast.error(
+          err.response?.data?.message || "Failed to load data"
+        );
       }
-    );
+    };
 
-    console.log("VISIT RESPONSE:", res.data);
+    fetchData();
+  }, []);
 
-    const visit = res.data.visits?.[0];
+  // ✅ Load manual charge items
+  useEffect(() => {
+    const fetchManualItems = async () => {
+      try {
+        const res = await axios.get(`${BASE_URL}/api/billing/manual-charge-items`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
 
-    setForm(prev => ({
-      ...prev,
-      patientId: selectedPatientId,
-      visitId: visit?._id || ""
-    }));
+        setManualItems(res.data.items || []);
+      } catch {
+        toast.error("Failed to load manual items");
+      }
+    };
 
-  } catch (err) {
-    console.error("VISIT ERROR:", err.response?.data || err);
-    toast.error("Visit fetch failed");
-  }
-};
+    fetchManualItems();
+  }, []);
 
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
-const manualOptions = manualItems.map(item => ({
-  value: item._id,
-  label: `${item.itemName} - ₹${item.defaultPrice}`,
-  price: item.defaultPrice
-}));
+  // ✅ Submit
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
+    try {
+      const payload = {
+        ...form,
+        status: "Completed",
+        report: "Auto Generated Report"
+      };
 
+      // ✅ optional cleanup
+      if (!payload.manualChargeId) {
+        delete payload.manualChargeId;
+      }
+
+      await axios.post(`${BASE_URL}/api/sonography`, payload, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      toast.success("✅ Sonography Auto Completed");
+
+      setForm({
+        patientId: "",
+        doctorId: "",
+        visitId: "",
+        procedureType: "",
+        scanType: "",
+
+        startDate: "",
+        endDate: "",
+
+        notes: "",
+        cost: "",
+        paymentStatus: "Unpaid",
+        manualChargeId: ""
+      });
+    } catch (err) {
+      console.error(err.response?.data || err.message);
+      toast.error("Failed to create sonography");
+    }
+  };
+
+  const handlePatientChange = async (e) => {
+    const selectedPatientId = e.target.value;
+
+    console.log("PATIENT ID:", selectedPatientId);
+
+    setForm({
+      ...form,
+      patientId: selectedPatientId
+    });
+
+    try {
+      const res = await axios.get(
+        `${BASE_URL}/api/visits/patient/${selectedPatientId}`,
+        {
+          headers: { Authorization: `Bearer ${token}` }
+        }
+      );
+
+      console.log("VISIT RESPONSE:", res.data);
+
+      const visit = res.data.visits?.[0];
+
+      setForm(prev => ({
+        ...prev,
+        patientId: selectedPatientId,
+        visitId: visit?._id || ""
+      }));
+    } catch (err) {
+      console.error("VISIT ERROR:", err.response?.data || err);
+      toast.error("Visit fetch failed");
+    }
+  };
+
+  const manualOptions = manualItems.map(item => ({
+    value: item._id,
+    label: `${item.itemName} - ₹${item.defaultPrice}`,
+    price: item.defaultPrice
+  }));
 
   return (
-    <div style={styles.container}>
-      <h2>Create Sonography</h2>
+    <div className="cs-container">
+      <div className="cs-header">
+        <h2>Create Sonography</h2>
+        <p>Fill in the scan details and save to complete the record.</p>
+      </div>
 
-      <form onSubmit={handleSubmit} style={styles.form}>
+      <form onSubmit={handleSubmit} className="cs-form">
+
+        {/* ───────── Section 1: Patient & doctor ───────── */}
+        <h3 className="cs-section cs-full">Patient &amp; doctor</h3>
 
         {/* Patient */}
+        <div className="cs-field">
+          <label htmlFor="cs-patient">
+            Patient <span className="cs-req" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="cs-patient"
+            className="cs-control"
+            name="patientId"
+            value={form.patientId}
+            onChange={handlePatientChange}
+            required
+          >
+            <option value="">Select Patient</option>
 
-
-        {/* <select
-  name="patientId"
-  value={form.patientId}
-  onChange={(e) => {
-    const selected = patients.find(p => p._id === e.target.value);
-
-    setForm({
-      ...form,
-      patientId: e.target.value,
-      visitId: selected?.visitId?._id || ""   // 🔥 IMPORTANT
-    });
-  }}
-  required
->
-
-</select> */}
-        {/* <select name="patientId" value={form.patientId} onChange={handleChange} required> */}
-        {/* <select
-  name="patientId"
-  value={form.patientId}
-  onChange={handlePatientChange}
-  required
->
-          <option value="">Select Patient</option>
-          {patients.map(p => (
-            <option key={p._id} value={p.patientId}>
-  {p.fullName}
-</option>
-            // <option key={p._id} value={p._id}>{p.fullName}</option>
-          ))}
-        </select> */}
-
-<select
-  name="patientId"
-  value={form.patientId}
-  onChange={handlePatientChange}
-  required
->
-  <option value="">Select Patient</option>
-
-  {patients.map((p) => (
-    <option key={p._id} value={p._id}>
-      {p.fullName}
-    </option>
-  ))}
-</select>
-
- {/* <select
-  name="patientId"
-  value={form.patientId}
-  onChange={handlePatientChange}
-  required
->
-  <option value="">Select Patient</option>
-
-  {patients.map((p) => (
-    // <option key={p._id} value={p.patientId}>
-    <option key={p._id} value={p._id}>
-
-      {p.fullName}
-    </option>
-  ))}
-</select> */}
+            {patients.map((p) => (
+              <option key={p._id} value={p._id}>
+                {p.fullName}
+              </option>
+            ))}
+          </select>
+        </div>
 
         {/* Doctor */}
+        <div className="cs-field">
+          <label htmlFor="cs-doctor">
+            Doctor <span className="cs-req" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="cs-doctor"
+            className="cs-control"
+            name="doctorId"
+            value={form.doctorId}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select Doctor</option>
+            {doctors.map(doc => (
+              <option key={doc._id} value={doc._id}>
+                {doc.userId?.name}
+              </option>
+            ))}
+          </select>
+        </div>
 
-        <select name="doctorId" value={form.doctorId} onChange={handleChange} required>
-  <option value="">Select Doctor</option>
-  {doctors.map(doc => (
-    <option key={doc._id} value={doc._id}>
-      {doc.userId?.name}
-    </option>
-  ))}
-</select>
-
-        {/* <select name="suggestedBy" value={form.suggestedBy} onChange={handleChange} required>
-          <option value="">Suggested By Doctor</option>
-          {doctors.map(doc => (
-            <option key={doc._id} value={doc._id}>
-              {doc.userId?.name}
-            </option>
-          ))}
-        </select> */}
+        {/* ───────── Section 2: Scan details ───────── */}
+        <h3 className="cs-section cs-full">Scan details</h3>
 
         {/* Procedure */}
-        <select name="procedureType" value={form.procedureType} onChange={handleChange} required>
-          <option value="">Select Procedure</option>
-          <option value="OPD">OPD</option>
-          <option value="IPD">IPD</option>
-          <option value="Emergency">Emergency</option>
-        </select>
+        <div className="cs-field">
+          <label htmlFor="cs-procedure">
+            Procedure <span className="cs-req" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="cs-procedure"
+            className="cs-control"
+            name="procedureType"
+            value={form.procedureType}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select Procedure</option>
+            <option value="OPD">OPD</option>
+            <option value="IPD">IPD</option>
+            <option value="Emergency">Emergency</option>
+          </select>
+        </div>
 
         {/* Scan Type */}
-        <select name="scanType" value={form.scanType} onChange={handleChange} required>
-          <option value="">Select Scan Type</option>
-          <option>USG Abdomen</option>
-          <option>Pregnancy Scan</option>
-          <option>Pelvis Scan</option>
-          <option>Kidney Scan</option>
-        </select>
+        <div className="cs-field">
+          <label htmlFor="cs-scan">
+            Scan type <span className="cs-req" aria-hidden="true">*</span>
+          </label>
+          <select
+            id="cs-scan"
+            className="cs-control"
+            name="scanType"
+            value={form.scanType}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Select Scan Type</option>
+            <option>USG Abdomen</option>
+            <option>Pregnancy Scan</option>
+            <option>Pelvis Scan</option>
+            <option>Kidney Scan</option>
+          </select>
+        </div>
 
+        {/* Start Date */}
+        <div className="cs-field">
+          <label htmlFor="cs-start">
+            Start date and time <span className="cs-req" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="cs-start"
+            className="cs-control"
+            type="datetime-local"
+            name="startDate"
+            value={form.startDate}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
+        {/* End Date */}
+        <div className="cs-field">
+          <label htmlFor="cs-end">
+            End date and time <span className="cs-req" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="cs-end"
+            className="cs-control"
+            type="datetime-local"
+            name="endDate"
+            value={form.endDate}
+            onChange={handleChange}
+            required
+          />
+        </div>
 
-{/* Start Date */}
-<input
-  type="datetime-local"
-  name="startDate"
-  value={form.startDate}
-  onChange={handleChange}
-  required
-/>
-
-{/* End Date */}
-<input
-  type="datetime-local"
-  name="endDate"
-  value={form.endDate}
-  onChange={handleChange}
-  required
-/>
-
-
-
-
-
+        {/* ───────── Section 3: Billing & notes ───────── */}
+        <h3 className="cs-section cs-full">Billing &amp; notes</h3>
 
         {/* ✅ Manual Charge Select */}
-
-
-        {/* <Select
-  options={manualOptions}
-  placeholder="Search & Select Manual Charge"
-  value={manualOptions.find(opt => opt.value === form.manualChargeId)}
-  onChange={(selected) => {
-    setForm({
-      ...form,
-      manualChargeId: selected?.value || "",
-      cost: selected?.price || ""
-    });
-  }}
-  isClearable
-/> */}
-
-
-<Select
-  options={manualOptions}
-  placeholder="Search & Select Manual Charge"
-  value={manualOptions.find(opt => opt.value === form.manualChargeId)}
-  onChange={(selected) => {
-    setForm({
-      ...form,
-      manualChargeId: selected?.value || "",
-      cost: selected?.price || ""
-    });
-  }}
-  isClearable
-
-  styles={{
-    control: (provided) => ({
-      ...provided,
-      minHeight: "45px",
-      border: "1px solid #ccc",
-      borderRadius: "5px",
-      boxShadow: "none",
-      fontSize: "14px"
-    }),
-
-    valueContainer: (provided) => ({
-      ...provided,
-      padding: "0 10px"
-    }),
-
-    input: (provided) => ({
-      ...provided,
-      margin: "0px"
-    }),
-
-    placeholder: (provided) => ({
-      ...provided,
-      color: "#0b0101"
-    })
-  }}
-/>
-{/* <select
-  name="manualChargeId"
-  value={form.manualChargeId}
-  onChange={(e) => {
-    const selected = manualItems.find(m => m._id === e.target.value);
-
-    setForm({
-      ...form,
-      manualChargeId: e.target.value,
-      cost: selected?.defaultPrice || ""   // 🔥 auto fill cost
-    });
-  }}
->
-  <option value="">Select Manual Charge (optional)</option>
-  {manualItems.map(item => (
-    <option key={item._id} value={item._id}>
-      {item.itemName} - ₹{item.defaultPrice}
-    </option>
-  ))}
-</select> */}
-
-
-
-        {/* Notes */}
-        <textarea
-          name="notes"
-          placeholder="Notes (optional)"
-          value={form.notes}
-          onChange={handleChange}
-        />
+        <div className="cs-field cs-full">
+          <label htmlFor="cs-manual">Manual charge</label>
+          <Select
+            inputId="cs-manual"
+            className="cs-select"
+            classNamePrefix="cs-select"
+            options={manualOptions}
+            placeholder="Search & Select Manual Charge"
+            /* "|| null" keeps react-select controlled, so it clears after save */
+            value={manualOptions.find(opt => opt.value === form.manualChargeId) || null}
+            onChange={(selected) => {
+              setForm({
+                ...form,
+                manualChargeId: selected?.value || "",
+                cost: selected?.price || ""
+              });
+            }}
+            isClearable
+            menuPlacement="auto"
+          />
+        </div>
 
         {/* Cost */}
-<input
-  name="cost"
-  type="number"
-  placeholder="Cost"
-  value={form.cost}
-  onChange={handleChange}
-/>
+        <div className="cs-field">
+          <label htmlFor="cs-cost">Cost</label>
+          <div className="cs-prefix">
+            <span className="cs-prefix-symbol" aria-hidden="true">₹</span>
+            <input
+              id="cs-cost"
+              className="cs-control"
+              name="cost"
+              type="number"
+              inputMode="decimal"
+              placeholder="0"
+              value={form.cost}
+              onChange={handleChange}
+            />
+          </div>
+        </div>
 
-<select
-  name="paymentStatus"
-  value={form.paymentStatus}
-  onChange={handleChange}
->
-  <option value="Unpaid">Unpaid</option>
-  <option value="Paid">Paid</option>
-  <option value="Partial">Partial</option>
-</select>
+        {/* Payment status */}
+        <div className="cs-field">
+          <label htmlFor="cs-payment">Payment status</label>
+          <select
+            id="cs-payment"
+            className="cs-control"
+            name="paymentStatus"
+            value={form.paymentStatus}
+            onChange={handleChange}
+          >
+            <option value="Unpaid">Unpaid</option>
+            <option value="Paid">Paid</option>
+            <option value="Partial">Partial</option>
+          </select>
+        </div>
 
-        <button type="submit">Save</button>
+        {/* Notes */}
+        <div className="cs-field cs-full">
+          <label htmlFor="cs-notes">Notes</label>
+          <textarea
+            id="cs-notes"
+            className="cs-control"
+            name="notes"
+            placeholder="Notes (optional)"
+            value={form.notes}
+            onChange={handleChange}
+          />
+        </div>
+
+        <div className="cs-actions cs-full">
+          <button type="submit" className="cs-submit">Save</button>
+        </div>
       </form>
 
       <ToastContainer />
     </div>
   );
 }
-
-const styles = {
-  container: {
-    maxWidth: "500px",
-    margin: "2rem auto",
-    padding: "2rem",
-    background: "#f5f5f5",
-    borderRadius: "10px"
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem"
-  }
-};

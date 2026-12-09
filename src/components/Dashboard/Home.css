@@ -1,988 +1,1012 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+/* ===== Tokens ===== */
+.hm-page {
+  --hm-navy: #0a1f4d;
+  --hm-blue: #1565c0;
+  --hm-blue-deep: #0b4a96;
+  --hm-green: #1f8f2e;
+  --hm-green-light: #6cc04a;
+  --hm-sky: #eaf5fd;
+  --hm-card: #e1effa;
+  --hm-line: #c6dcee;
+  --hm-text: #17243d;
+  --hm-gradient: linear-gradient(90deg, var(--hm-green) 0%, var(--hm-blue) 100%);
+  --hm-container: 1440px; /* cap on ultra-wide screens, still fluid below */
+  --hm-gutter: clamp(14px, 3vw, 40px);
+  --hm-nav-offset: 96px; /* sticky navbar height, used by scroll-margin */
 
-/* =====================================================
-   KlouD brand palette
-   Blue  #0097FF  |  Deep green  #08652E  |  White
-   ===================================================== */
-.cc-home {
-  /* Brand */
-  --blue: #0097ff;          /* logo blue: decorative accents, icons, lines */
-  --blue-strong: #0078d4;   /* AA-contrast blue for buttons / text on white */
-  --blue-dark: #005fa8;     /* hover / gradient end */
-  --blue-soft: #7ccfff;     /* accent text on dark backgrounds */
-  --blue-light: #eef7ff;    /* very light blue section background */
+  /* FIX: solid colour for the strip behind the floating navbar pill.
+     Matches the top of the page gradient (#dff0fc) so it is seamless at
+     scroll position 0, but fully opaque so content can never show through. */
+  --hm-nav-strip: #dff0fc;
 
-  --green: #08652e;         /* logo green */
-  --green-dark: #064f24;
-  --green-deep: #053f1d;    /* footer */
-  --green-light: #eaf6ee;   /* very light green background */
-
-  --white: #ffffff;
-  --text: #17283b;          /* deep navy */
-  --muted: #53657a;
-  --border: #dde7f0;        /* neutral border */
-  --shadow: 16, 42, 67;     /* neutral shadow rgb */
-  --nav-h: 64px;            /* sticky navbar height, used for anchor offset */
-
-  font-family: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--text);
-  background: var(--white);
-  overflow-x: clip; /* clips sideways overflow without breaking the sticky navbar */
-  line-height: 1.5;
+  width: 100%;
+  font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--hm-text);
+  background: linear-gradient(180deg, #dff0fc 0%, #f4faff 45%, #ffffff 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* clip (not hidden): hidden turns this into a scroll container and
+     would break position: sticky on the navbar */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-.cc-home *,
-.cc-home *::before,
-.cc-home *::after {
+.hm-page *,
+.hm-page *::before,
+.hm-page *::after {
   box-sizing: border-box;
 }
 
-.cc-home h1,
-.cc-home h2,
-.cc-home h3,
-.cc-home p {
+.hm-page ul {
+  list-style: none;
   margin: 0;
+  padding: 0;
 }
 
-:where(.cc-home) section[id],
-:where(.cc-home) .cc-how,
-:where(.cc-home) footer[id] {
-  scroll-margin-top: var(--nav-h); /* headings are not hidden under the navbar */
-}
-
-.cc-home h1,
-.cc-home h2 {
+.hm-page h1,
+.hm-page h2,
+.hm-page h3 {
   text-wrap: balance;
 }
 
-.cc-home p {
-  text-wrap: pretty;
-}
-
-.cc-green {
-  color: var(--green);
-}
-
-/* Hero highlight word (was .cc-yellow) */
-.cc-accent {
-  color: var(--blue-soft);
-}
-
-.cc-container {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* ---------- Buttons ---------- */
-.cc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 22px;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-@media (hover: hover) {
-  .cc-btn:hover {
-    transform: translateY(-2px);
-  }
-}
-
-.cc-btn:focus-visible,
-.cc-nav-link:focus-visible,
-.cc-hamburger:focus-visible,
-.cc-logo-btn:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 2px;
-}
-
-/* Primary brand button (was .cc-btn-yellow) */
-.cc-btn-primary {
-  background: var(--blue-strong);
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
-}
-
-.cc-btn-primary:hover {
-  background: var(--blue-dark);
-  box-shadow: 0 8px 18px rgba(0, 95, 168, 0.4);
-}
-
-.cc-btn-outline {
-  background: transparent;
-  color: var(--white);
-  border-color: var(--white);
-}
-
-.cc-btn-outline:hover {
-  background: var(--white);
-  color: var(--green);
-}
-
-.cc-btn-lg {
-  padding: 14px 34px;
-  font-size: 16px;
-}
-
-/* ---------- Logo ---------- */
-.cc-logo-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.cc-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.cc-logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--blue);
-  color: var(--white);
-  flex-shrink: 0;
-}
-
-.cc-logo-text {
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--green);
-  text-align: left;
-}
-
-.cc-logo-light .cc-logo-mark {
-  background: var(--white);
-  color: var(--blue-strong);
-}
-
-.cc-logo-light .cc-logo-text {
-  color: var(--white);
-}
-
-/* ---------- Navbar ---------- */
-.cc-nav {
+/* ===== 1. Navbar (sticky floating pill) ===== */
+/* FIX: the wrapper used to be fully transparent + pointer-events: none, so the
+   12px above the pill, the side gutters and the area around the rounded
+   corners were "holes" that let the hero heading/image show through.
+   It is now an opaque strip that sits above every section. */
+.hm-nav-wrap {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 2px 14px rgba(var(--shadow), 0.08);
+  z-index: 1000; /* above hero (z 1-2), modules, footer wave, etc. */
+  padding: 12px var(--hm-gutter) 8px;
+  background: var(--hm-nav-strip); /* solid, not transparent */
+  /* removed: pointer-events: none (the strip must block clicks on content
+     scrolling underneath it, too) */
 }
 
-.cc-nav-inner {
-  max-width: 1280px;
+.hm-nav {
+  max-width: var(--hm-container);
   margin: 0 auto;
-  padding: 10px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
+  padding: 8px 14px 8px 22px;
+  /* FIX: solid white instead of rgba(255,255,255,0.88) */
+  background: #fff;
+  /* removed: backdrop-filter - it only exists to blur what is behind a
+     translucent surface; with a solid background it is dead weight and
+     creates an extra compositing layer */
+  border: 1px solid rgba(198, 220, 238, 0.8);
+  border-radius: 999px;
+  box-shadow: 0 8px 26px rgba(21, 101, 192, 0.16);
 }
 
-.cc-nav-links {
+.hm-brand {
   display: flex;
   align-items: center;
-  gap: 38px;
+  gap: 12px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
-.cc-nav-link {
+.hm-brand-logo {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.hm-brand-text {
+  display: flex;
+  flex-direction: column;
+  padding-left: 12px;
+  border-left: 2px solid var(--hm-green);
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.hm-brand-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--hm-navy);
+  letter-spacing: -0.01em;
+}
+
+.hm-brand-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--hm-green);
+}
+
+/* Large brand used inside the hero */
+.hm-brand-lg {
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.hm-brand-lg .hm-brand-logo {
+  height: clamp(60px, 6vw, 84px);
+}
+
+.hm-brand-lg .hm-brand-text {
+  padding-left: 16px;
+}
+
+.hm-brand-lg .hm-brand-name {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+}
+
+.hm-brand-lg .hm-brand-tag {
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+}
+
+/* Links centred between logo and Login */
+.hm-nav-links {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+.hm-nav-link {
   position: relative;
+  padding: 8px 2px;
+  border: 0;
   background: none;
-  border: none;
-  padding: 6px 0;
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hm-navy);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
-.cc-nav-link::after {
+.hm-nav-link::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--blue), var(--green));
-  transition: width 0.25s ease;
-}
-
-.cc-nav-link:hover {
-  color: var(--blue-strong);
-}
-
-.cc-nav-link:hover::after {
-  width: 100%;
-}
-
-/* Active link follows the section in view */
-.cc-nav-link[aria-current="true"] {
-  color: var(--blue-strong);
-}
-
-.cc-nav-link[aria-current="true"]::after {
-  width: 100%;
-}
-
-.cc-nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.cc-hamburger {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--text);
-  cursor: pointer;
-  padding: 4px;
-}
-
-/* ---------- Hero ---------- */
-/* Deep green on the text side fading to brand blue on the image side */
-.cc-hero {
-  display: flex;
-  align-items: center;
-  min-height: 400px;
-  padding: 30px 0;
-  background-image: linear-gradient(
-      90deg,
-      rgba(5, 63, 29, 0.95) 0%,
-      rgba(8, 101, 46, 0.86) 38%,
-      rgba(0, 95, 168, 0.66) 72%,
-      rgba(0, 151, 255, 0.5) 100%
-    ),
-    url("../../assets/image.png");
-  background-size: cover;
-  background-position: center 60%;
-}
-
-.cc-hero-inner {
-  width: 100%;
-  max-width: 1270px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-right: 72px;
-}
-
-.cc-hero-content {
-  flex: 1;
-  min-width: 0;
-  padding: 24px 28px 24px 72px;
-  color: var(--white);
-}
-
-.cc-hero h1 {
-  font-size: clamp(1.875rem, 1rem + 2.8vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.5px;
-}
-
-.cc-hero p {
-  margin-top: 14px;
-  font-size: clamp(14px, 1.3vw, 17px);
-  font-weight: 400;
-}
-
-.cc-hero-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-/* ---------- Stats ---------- */
-.cc-stats {
-  background: var(--green);
-  color: var(--white);
-}
-
-.cc-stats-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 14px 28px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.cc-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  line-height: 1.2;
-  position: relative;
-  padding: 4px 8px;
-}
-
-.cc-stat:not(:last-child)::after {
-  content: "";
-  position: absolute;
   right: 0;
-  top: 15%;
-  height: 70%;
-  width: 1px;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.cc-stat strong {
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 700;
-  color: var(--blue-soft);
-}
-
-.cc-stat span {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--white);
-}
-
-/* ---------- Generic section ---------- */
-.cc-section {
-  padding: 36px 0;
-}
-
-.cc-title {
-  text-align: center;
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 20px;
-}
-
-.cc-title-sm {
-  font-size: clamp(18px, 1.8vw, 21px);
-  margin-bottom: 14px;
-}
-
-/* Icon circles: blue by default, green on alternate cards */
-.cc-icon-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--blue-light);
-  color: var(--blue-strong);
-  flex-shrink: 0;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.cc-icon-circle-lg {
-  width: 56px;
-  height: 56px;
-  background: linear-gradient(135deg, #d6ecff, var(--blue-light));
-}
-
-.cc-module-card:nth-child(even) .cc-icon-circle-lg {
-  background: linear-gradient(135deg, #d3ecdc, var(--green-light));
-  color: var(--green);
-}
-
-/* ---------- Roles ---------- */
-.cc-roles {
-  padding-bottom: 28px;
-}
-
-.cc-roles-grid {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
-}
-
-.cc-role-card {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 16px 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 16px rgba(var(--shadow), 0.09);
-  border-bottom: 3px solid transparent;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.cc-role-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 26px rgba(var(--shadow), 0.16);
-  border-bottom-color: var(--blue);
-}
-
-.cc-role-avatar {
-  width: min(112px, 100%); /* never wider than its card */
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  background: var(--blue-light);
-  border: 4px solid var(--blue-light);
-  box-shadow: 0 4px 14px rgba(var(--shadow), 0.12);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.cc-role-card:hover .cc-role-avatar {
-  border-color: var(--blue);
-  transform: scale(1.05);
-}
-
-.cc-role-card h3 {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.cc-role-card p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-/* ---------- Modules ---------- */
-.cc-modules {
-  background: var(--blue-light);
-}
-
-.cc-modules-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.cc-module-card {
-  position: relative;
-  background: var(--white);
-  border-radius: 12px;
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  border: 1px solid var(--border);
-  box-shadow: 0 3px 12px rgba(var(--shadow), 0.06);
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.cc-module-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(180deg, var(--blue), var(--green));
-  transform: scaleY(0);
-  transform-origin: top;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--hm-blue);
+  transform: scaleX(0);
+  transform-origin: left;
   transition: transform 0.25s ease;
 }
 
-.cc-module-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(var(--shadow), 0.14);
+.hm-nav-link:hover {
+  color: var(--hm-blue);
 }
 
-.cc-module-card:hover::before {
-  transform: scaleY(1);
+.hm-nav-link:hover::after,
+.hm-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
-.cc-module-text h3 {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
+.hm-nav-link[aria-current="page"] {
+  color: var(--hm-blue);
 }
 
-.cc-module-text p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
-  margin-top: 2px;
+.hm-nav-link:focus-visible {
+  outline: 3px solid var(--hm-blue);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* ---------- How it works ---------- */
-.cc-how {
-  margin-top: 26px;
-}
-
-.cc-steps {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.cc-step {
+.hm-nav-actions {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
 }
 
-/* Numbered circles alternate blue / green */
-.cc-step-num {
+/* Green Login pill */
+.hm-login-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--blue-strong);
-  color: var(--white);
-  font-size: 14px;
+  gap: 10px;
+  height: 46px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2aa23a 0%, #167a24 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.05rem;
   font-weight: 700;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 4px var(--white);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(31, 143, 46, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cc-step:nth-of-type(even) .cc-step-num {
-  background: var(--green);
+.hm-login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(31, 143, 46, 0.45);
 }
 
-.cc-step-text {
+.hm-login-btn:active {
+  transform: translateY(0);
+}
+
+.hm-login-btn:focus-visible,
+.hm-burger:focus-visible {
+  outline: 3px solid var(--hm-navy);
+  outline-offset: 3px;
+}
+
+/* Hamburger: only shown on tablet / mobile */
+.hm-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--hm-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--hm-navy);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hm-burger:hover {
+  background: var(--hm-sky);
+}
+
+/* ===== 2. Hero: real two-column grid ===== */
+.hm-hero {
+  /* FIX: top padding 8px -> 0. The sticky wrapper gained 8px of bottom
+     padding, so this keeps the hero in exactly the same place (no shift). */
+  padding: 0 var(--hm-gutter) 0;
+}
+
+.hm-hero-grid {
+  max-width: var(--hm-container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+}
+
+.hm-hero-content {
+  position: relative;
+  z-index: 2; /* heading may overlap the faded edge of the image */
+  padding: 20px 0 36px;
+  animation: hm-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hm-hero-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 5.2vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--hm-navy);
+}
+
+.hm-hms {
+  color: var(--hm-green);
+}
+
+.hm-hero-sub {
+  margin: 26px 0 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--hm-green);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  line-height: 1.4;
+  color: var(--hm-navy);
+  max-width: 440px;
+}
+
+.hm-hero-visual {
+  position: relative;
+  z-index: 1;
+  margin-left: -9%; /* tuck the faded left edge behind the heading */
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  animation: hm-fade 0.9s ease 0.15s both;
+}
+
+.hm-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 640px;
+  object-fit: cover;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+}
+
+/* Single orchestrated page-load moment (hero only) */
+@keyframes hm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== Main wrapper ===== */
+.hm-main {
+  max-width: var(--hm-container);
+  margin: 0 auto;
+  padding: 24px var(--hm-gutter) clamp(48px, 6vw, 72px);
+  position: relative;
+}
+
+/* ===== 3. Role strip ===== */
+.hm-roles {
+  display: flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hm-line);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(21, 101, 192, 0.12);
+  overflow: hidden;
+  scroll-margin-top: var(--hm-nav-offset);
+}
+
+.hm-roles-title {
+  flex: 0 0 270px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  padding: 18px 22px;
+  background: var(--hm-card);
+  border-left: 5px solid var(--hm-green);
+  font-size: 1.2rem;
   line-height: 1.3;
+  color: var(--hm-navy);
 }
 
-.cc-step-text strong {
-  font-size: 14px;
+.hm-roles-title strong {
+  display: block;
   font-weight: 700;
 }
 
-.cc-step-text span {
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-/* Connecting lines blend blue into green */
-.cc-step-line {
+.hm-roles-list {
   flex: 1;
-  min-width: 24px;
-  height: 2px;
-  background: linear-gradient(90deg, var(--blue), var(--green));
-  border-radius: 2px;
+  display: flex;
+  align-items: stretch;
 }
 
-/* ---------- CTA ---------- */
-.cc-cta {
-  background: linear-gradient(90deg, var(--blue-dark), var(--green));
-  color: var(--white);
+.hm-role {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--hm-navy);
+  border-left: 1px solid var(--hm-line);
+  text-align: center;
+  transition: background 0.2s ease;
 }
 
-.cc-cta-inner {
-  max-width: 1100px;
+.hm-role:hover {
+  background: var(--hm-sky);
+}
+
+.hm-role:first-child {
+  border-left: 0;
+}
+
+.hm-role svg {
+  color: var(--hm-blue);
+}
+
+.hm-role:nth-child(3) svg {
+  color: var(--hm-green);
+}
+
+/* ===== 4. Columns ===== */
+.hm-columns {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0;
+  margin-top: 36px;
+}
+
+.hm-features {
+  padding-right: 32px;
+  border-right: 2px solid var(--hm-green);
+  scroll-margin-top: var(--hm-nav-offset);
+}
+
+.hm-benefits {
+  padding-left: 32px;
+  scroll-margin-top: var(--hm-nav-offset);
+}
+
+.hm-pill-heading {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 10px 40px 10px 28px;
+  border-radius: 999px;
+  background: var(--hm-gradient);
+  color: #fff;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ===== Modules ===== */
+.hm-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr; /* equal-height cards */
+  gap: 10px;
+}
+
+.hm-module {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 118px;
+  padding: 14px 8px 12px;
+  border-radius: 14px;
+  background: var(--hm-card);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  text-align: center;
+  color: var(--hm-green);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease, background 0.2s ease;
+}
+
+.hm-module:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  border-color: var(--hm-line);
+  box-shadow: 0 10px 22px rgba(21, 101, 192, 0.16);
+}
+
+.hm-module svg {
+  flex-shrink: 0;
+}
+
+.hm-module-label {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--hm-navy);
+  overflow-wrap: anywhere;
+}
+
+.hm-module-tag {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--hm-green);
+}
+
+/* ===== Benefits ===== */
+.hm-benefit-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hm-benefit {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hm-line);
+}
+
+.hm-benefit:last-child {
+  border-bottom: 0;
+}
+
+.hm-benefit-icon {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--hm-green);
+  box-shadow: 0 6px 14px rgba(21, 101, 192, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.hm-benefit:hover .hm-benefit-icon {
+  transform: scale(1.08);
+}
+
+.hm-benefit:nth-child(odd) .hm-benefit-icon {
+  color: var(--hm-blue);
+}
+
+.hm-benefit p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  max-width: 60ch;
+}
+
+.hm-benefit strong {
+  font-weight: 700;
+  color: var(--hm-navy);
+}
+
+/* ===== 5. Footer ===== */
+.hm-footer {
+  position: relative;
+  margin-top: 70px; /* room for the wave above the footer box */
+  padding: 34px var(--hm-gutter) calc(34px + env(safe-area-inset-bottom, 0px));
+  background: #0a3f86; /* same colour as the wave's last layer = no seam */
+  color: #fff;
+  text-align: center;
+  scroll-margin-top: var(--hm-nav-offset);
+}
+
+.hm-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  width: 100%;
+  height: clamp(70px, 9vw, 130px);
+  display: block;
+  margin-bottom: -1px; /* hide sub-pixel hairline */
+}
+
+.hm-footer-inner {
+  position: relative;
+  max-width: var(--hm-container);
   margin: 0 auto;
-  padding: 16px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  text-align: left;
+}
+
+.hm-sales {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 24px;
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hm-sales svg {
+  flex-shrink: 0;
+}
+
+.hm-sales h3 {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+}
+
+.hm-sales p {
+  margin: 0;
+  font-size: 1.05rem;
+  opacity: 0.92;
+  max-width: 200px;
+}
+
+.hm-contact {
+  padding: 0 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hm-contact + .hm-contact {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hm-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.hm-contact-row svg {
+  flex-shrink: 0;
+}
+
+.hm-contact-row a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.hm-contact-row a:hover {
+  text-decoration: underline;
+}
+
+.hm-contact-name {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+
+.hm-contact-phone a {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+}
+
+/* Website pill, centred, thin lines on both sides */
+.hm-website-row {
+  position: relative;
+  max-width: var(--hm-container);
+  margin: 30px auto 0;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 22px;
 }
 
-.cc-cta-icon {
-  flex-shrink: 0;
-  color: var(--white);
+.hm-website-row::before,
+.hm-website-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
 }
 
-.cc-cta-divider {
-  width: 1px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.cc-cta h2 {
-  font-size: clamp(16px, 1.8vw, 21px);
-  font-weight: 600;
-}
-
-/* White button so it stands out on the blue/green banner */
-.cc-cta .cc-btn-primary {
-  background: var(--white);
-  color: var(--blue-dark);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-}
-
-.cc-cta .cc-btn-primary:hover {
-  background: var(--blue-light);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-}
-
-.cc-cta .cc-btn:focus-visible {
-  outline-color: var(--white);
-}
-
-/* ---------- Footer ---------- */
-.cc-footer {
-  background: var(--green-deep);
-  color: var(--white);
-}
-
-.cc-footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 14px 28px;
-  display: flex;
+.hm-website {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.cc-footer-brand {
-  padding-right: 24px;
-  border-right: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.cc-footer-item {
-  min-width: 0;
-  overflow-wrap: anywhere; /* long email wraps on narrow phones */
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12.5px;
-  line-height: 1.35;
-}
-
-.cc-footer-item svg {
-  flex-shrink: 0;
-  color: var(--blue-soft);
-}
-
-.cc-footer a {
-  color: var(--white);
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
+  padding: 10px 44px;
+  border-radius: 999px;
+  background: var(--hm-green);
+  border: 2px solid #c6e84a;
+  color: #fff;
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  font-weight: 700;
   text-decoration: none;
-  transition: color 0.2s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.cc-footer a:hover {
-  color: var(--blue-soft);
+.hm-website:hover {
+  background: #26a537;
+  transform: translateY(-2px);
 }
 
-.cc-footer-links {
-  display: flex;
-  align-items: center;
-  font-size: 11.5px;
+.hm-website:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
-.cc-footer-links a:not(:last-child) {
-  padding-right: 8px;
-  margin-right: 8px;
-  border-right: 1px solid rgba(255, 255, 255, 0.5);
+/* ===== Large desktop: keep the hero from stretching too far ===== */
+@media (min-width: 1600px) {
+  .hm-hero-img {
+    max-height: 700px;
+  }
 }
 
-.cc-copyright {
-  text-align: center;
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.72);
-  padding: 8px 16px 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-/* ================= RESPONSIVE ================= */
-
-/* Laptop */
-@media (max-width: 1200px) {
-  .cc-hero-content {
-    padding-left: 48px;
+/* ===== Tablet (and small laptops) ===== */
+@media (max-width: 1024px) {
+  .hm-page {
+    --hm-nav-offset: 84px;
   }
 
-  .cc-nav-links {
-    gap: 26px;
-  }
-
-  .cc-footer-inner {
+  .hm-nav {
     flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 14px;
-  }
-}
-
-/* Small laptop / landscape tablet: 6 role cards no longer fit */
-@media (max-width: 1100px) {
-  .cc-roles-grid {
-    grid-template-columns: repeat(3, 1fr);
+    border-radius: 28px;
+    row-gap: 0;
   }
 
-  .cc-modules-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cc-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: start;
-  }
-
-  .cc-step {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .cc-step-text {
-    align-items: center;
-  }
-
-  .cc-step-line {
-    display: none;
-  }
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-  .cc-hamburger {
+  .hm-burger {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
   }
 
-  .cc-hero-inner {
-    flex-direction: column;
-    align-items: center;
-    padding: 0 18px;
-  }
-
-  .cc-hero-inner .cc-hero-content {
-    flex: none;
-    width: 100%;
-    padding: 0;
-    text-align: center;
-  }
-
-  .cc-hero-buttons {
-    justify-content: center;
-  }
-
-  .cc-nav-inner {
-    padding: 10px 18px;
-  }
-
-  .cc-nav-links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+  /* links collapse into a menu panel under the bar */
+  .hm-nav-links {
+    order: 3;
+    flex: 1 1 100%;
+    display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: var(--white);
-    padding: 0 18px;
-    max-height: 0;
-    overflow: hidden;
-    visibility: hidden; /* closed menu links cannot be tabbed to */
-    box-shadow: 0 12px 20px rgba(var(--shadow), 0.1);
-    transition: max-height 0.3s ease, padding 0.3s ease, visibility 0.3s;
+    margin: 8px -6px 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hm-line);
   }
 
-  .cc-nav-links.open {
-    visibility: visible;
-    max-height: calc(100dvh - var(--nav-h));
-    overflow-y: auto; /* scrolls on short landscape phones */
-    padding: 8px 18px 18px;
+  .hm-nav-links.is-open {
+    display: flex;
+    animation: hm-fade 0.2s ease both;
   }
 
-  .cc-nav-link {
+  .hm-nav-link {
+    padding: 14px 12px;
     text-align: left;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 15px;
+    border-radius: 12px;
+    font-size: 1.05rem;
   }
 
-  .cc-nav-link::after {
+  .hm-nav-link::after {
     display: none;
   }
 
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-  .cc-container {
-    padding: 0 14px;
+  .hm-nav-link[aria-current="page"] {
+    background: var(--hm-sky);
   }
 
-  .cc-nav-inner {
-    padding: 8px 14px;
+  .hm-hero-grid {
+    grid-template-columns: 1fr;
   }
 
-  .cc-logo-mark {
-    width: 34px;
-    height: 34px;
+  .hm-hero-content {
+    padding-bottom: 8px;
   }
 
-  .cc-logo-text {
-    font-size: 15px;
+  .hm-hero-sub {
+    max-width: 520px;
   }
 
-  .cc-hero {
-    background-image: linear-gradient(
-        180deg,
-        rgba(5, 63, 29, 0.93) 0%,
-        rgba(8, 101, 46, 0.8) 55%,
-        rgba(0, 95, 168, 0.62) 100%
-      ),
-      url("../../assets/image.png");
+  .hm-hero-visual {
+    margin-left: 0;
   }
 
-  .cc-hero-buttons .cc-btn {
-    padding: 9px 18px;
-    font-size: 14px;
+  .hm-hero-img {
+    max-height: 520px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
   }
 
-  .cc-stats-inner {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 10px 14px;
-    row-gap: 10px;
-  }
-
-  .cc-stat:nth-child(2n)::after,
-  .cc-stat:nth-child(5)::after {
-    display: none;
-  }
-
-  .cc-stat:nth-child(5) {
-    grid-column: 1 / -1;
-  }
-
-  .cc-roles-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .cc-role-card {
-    padding: 14px 8px;
-  }
-
-  .cc-role-avatar {
-    width: 92px;
-    height: 92px;
-  }
-
-  .cc-modules-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  /* 2-column grid: alternate by row-pairs so colors still mix nicely */
-  .cc-module-card {
+  .hm-roles {
     flex-direction: column;
-    text-align: center;
-    padding: 14px 8px;
-    gap: 8px;
   }
 
-  .cc-module-text h3 {
-    font-size: 13px;
+  .hm-roles-title {
+    flex-basis: auto;
   }
 
-  .cc-module-text p {
-    font-size: 12px;
+  .hm-roles-list {
+    flex-wrap: wrap;
   }
 
-  .cc-steps {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px 8px;
+  .hm-role {
+    flex: 1 0 25%;
+    border-left: 0;
+    border-top: 1px solid var(--hm-line);
   }
 
-  .cc-step {
-    flex-direction: column;
-    text-align: center;
-    gap: 6px;
-    flex-shrink: 1;
+  .hm-columns {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 
-  .cc-step-text {
-    align-items: center;
+  .hm-features {
+    padding-right: 0;
+    border-right: 0;
   }
 
-  .cc-step-line {
-    display: none;
+  .hm-benefits {
+    padding-left: 0;
   }
 
-  .cc-cta-inner {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-    padding: 20px 16px;
+  .hm-module-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  .cc-cta-divider {
-    display: none;
+  .hm-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  .cc-cta-icon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .cc-btn-lg {
-    padding: 11px 28px;
-    font-size: 15px;
-  }
-
-  .cc-footer-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 20px;
-    gap: 14px;
-  }
-
-  .cc-footer-brand {
-    border-right: none;
+  .hm-sales {
+    border-right: 0;
     padding-right: 0;
   }
 
-  .cc-footer-links {
-    flex-wrap: wrap;
-    row-gap: 6px;
+  .hm-contact {
+    padding: 0;
   }
 
-  .cc-copyright {
-    padding: 10px 16px 14px;
+  .hm-contact + .hm-contact {
+    border-left: 0;
   }
-
 }
 
+/* ===== Small tablet ===== */
+@media (max-width: 800px) {
+  .hm-module-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 640px) {
+  .hm-page {
+    --hm-nav-offset: 76px;
+  }
+
+  .hm-nav-wrap {
+    padding-top: 8px;
+    padding-bottom: 6px; /* FIX: keep the opaque strip slightly below the pill */
+  }
+
+  .hm-nav {
+    padding: 6px 8px 6px 14px;
+    gap: 10px;
+  }
+
+  .hm-brand {
+    gap: 8px;
+  }
+
+  .hm-brand-logo {
+    height: 38px;
+  }
+
+  .hm-brand-text {
+    padding-left: 8px;
+  }
+
+  .hm-brand-name {
+    font-size: 0.95rem;
+  }
+
+  .hm-brand-tag {
+    display: none; /* keeps logo + Login + menu on one row */
+  }
+
+  .hm-brand-lg .hm-brand-tag {
+    display: block;
+  }
+
+  .hm-login-btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.92rem;
+    gap: 6px;
+  }
+
+  .hm-login-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hm-burger {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hm-hero-content {
+    padding-top: 10px;
+  }
+
+  .hm-hero-img {
+    max-height: 360px;
+  }
+
+  .hm-roles {
+    border-radius: 18px;
+  }
+
+  .hm-role {
+    flex-basis: 33%;
+    padding: 12px 6px;
+    font-size: 0.9rem;
+  }
+
+  .hm-module-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hm-module {
+    min-height: 108px;
+  }
+
+  .hm-pill-heading {
+    padding: 8px 28px 8px 20px;
+  }
+
+  .hm-benefit {
+    gap: 14px;
+  }
+
+  .hm-benefit-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .hm-benefit p {
+    font-size: 1rem;
+  }
+
+  .hm-footer {
+    margin-top: 48px;
+  }
+
+  .hm-website {
+    padding: 10px 22px;
+    gap: 10px;
+  }
+
+  .hm-website svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .hm-website-row::before,
+  .hm-website-row::after {
+    display: none;
+  }
+}
+
+/* ===== Very small phones ===== */
+@media (max-width: 380px) {
+  .hm-brand-name {
+    font-size: 0.85rem;
+  }
+
+  .hm-login-btn span {
+    display: none; /* icon-only Login; aria-haspopup keeps it announced */
+  }
+
+  .hm-login-btn {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .hm-role {
+    flex-basis: 50%;
+  }
+}
+
+/* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
-  .cc-home *,
-  html {
-    scroll-behavior: auto !important;
-    transition: none !important;
-    animation: none !important;
+  .hm-hero-content,
+  .hm-hero-visual,
+  .hm-nav-links.is-open {
+    animation: none;
+  }
+
+  .hm-login-btn,
+  .hm-website,
+  .hm-module,
+  .hm-benefit-icon,
+  .hm-nav-link,
+  .hm-nav-link::after {
+    transition: none;
+  }
+
+  .hm-login-btn:hover,
+  .hm-website:hover,
+  .hm-module:hover,
+  .hm-benefit:hover .hm-benefit-icon {
+    transform: none;
   }
 }

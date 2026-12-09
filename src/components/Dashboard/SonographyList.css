@@ -1,0 +1,516 @@
+/* All classes use the "sl-" prefix so they never clash with other pages */
+
+.sl-root {
+  --sl-primary: #087f5b;
+  --sl-primary-dark: #064e3b;
+  --sl-primary-light: #e5f4ee;
+  --sl-bg: #f4f8f6;
+  --sl-text-dark: #243b36;
+  --sl-text-muted: #84928d;
+  --sl-border: #e7eeea;
+  --sl-shadow: 0 1px 2px rgba(6, 78, 59, 0.05), 0 8px 24px rgba(6, 78, 59, 0.06); /* soft, modern elevation */
+
+  width: 100%;
+  min-width: 0;                 /* lets a flex/grid parent shrink us instead of growing */
+  max-width: 100%;
+  container: sl / inline-size;  /* layout responds to the space the page gives us, not the viewport */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--sl-text-dark);
+}
+
+.sl-root *,
+.sl-root *::before,
+.sl-root *::after {
+  box-sizing: border-box;
+}
+
+.sl-root button {
+  font-family: inherit;
+}
+
+/* ---------- Header + search ---------- */
+.sl-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.sl-header-text h2 {
+  margin: 0;
+  font-size: clamp(18px, 1vw + 14px, 22px); /* fluid heading */
+  font-weight: 700;
+  color: var(--sl-text-dark);
+}
+
+.sl-header-text p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--sl-text-muted);
+}
+
+.sl-search {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
+}
+
+.sl-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 42px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--sl-text-dark);
+  background: var(--sl-bg);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.sl-search input::placeholder {
+  color: var(--sl-text-muted);
+}
+
+.sl-search input:focus {
+  background: #ffffff;
+  border-color: var(--sl-primary);
+  box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.14);
+}
+
+.sl-root .sl-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  font-size: 20px;
+  color: var(--sl-text-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.sl-root .sl-search:focus-within .sl-search-icon {
+  color: var(--sl-primary); /* icon follows focus */
+}
+
+/* 16px on touch devices stops iOS Safari zoom-on-focus */
+@media (pointer: coarse) {
+  .sl-search input {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Empty / loading ---------- */
+.sl-state {
+  padding: 48px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--sl-text-muted);
+  background: var(--sl-bg);
+  border: 1px dashed var(--sl-border);
+  border-radius: 12px;
+}
+
+/* ---------- Table ---------- */
+.sl-table-wrap {
+  overflow-x: auto;                /* safety net only; cards take over below 860px */
+  overscroll-behavior-x: contain;  /* no accidental browser back-swipe */
+  border: 1px solid var(--sl-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--sl-shadow);
+}
+
+.sl-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.sl-table thead th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #ffffff;
+  background: var(--sl-primary-dark);
+}
+
+.sl-table tbody td {
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--sl-text-dark);
+  border-bottom: 1px solid var(--sl-border);
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums; /* cost and dates align */
+}
+
+.sl-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover only where a real hover exists (no "stuck" hover after a tap) */
+@media (hover: hover) {
+  .sl-table tbody tr:hover {
+    background: var(--sl-bg);
+  }
+}
+
+.sl-strong {
+  font-weight: 600;
+}
+
+/* Specificity instead of !important */
+.sl-table th.sl-center,
+.sl-table td.sl-center {
+  text-align: center;
+}
+
+/* ---------- Badges ---------- */
+.sl-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  border-radius: 999px;
+}
+
+.sl-badge-paid {
+  color: var(--sl-primary);
+  background: var(--sl-primary-light);
+}
+
+.sl-badge-pending {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.sl-badge-neutral {
+  color: #5f6f69;
+  background: #edf1ef;
+}
+
+/* ---------- Icon buttons ---------- */
+.sl-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sl-primary);
+  background: #ffffff;
+  border: 1px solid var(--sl-border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sl-icon-btn-danger {
+  color: #dc2626;
+}
+
+@media (hover: hover) {
+  .sl-icon-btn:hover {
+    background: var(--sl-primary-light);
+  }
+
+  .sl-icon-btn-danger:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+  }
+}
+
+.sl-icon-btn:active {
+  transform: scale(0.96); /* tactile press feedback */
+}
+
+.sl-icon-btn:focus-visible,
+.sl-btn:focus-visible {
+  outline: 3px solid #7ee0b9;
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.sl-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sl-btn-primary {
+  color: #ffffff;
+  background: var(--sl-primary);
+}
+
+.sl-btn-whatsapp {
+  color: #ffffff;
+  background: #25a244;
+}
+
+.sl-btn-ghost {
+  color: var(--sl-text-dark);
+  background: #ffffff;
+  border-color: var(--sl-border);
+}
+
+@media (hover: hover) {
+  .sl-btn-primary:hover {
+    background: var(--sl-primary-dark);
+  }
+
+  .sl-btn-whatsapp:hover {
+    background: #1b8a38;
+  }
+
+  .sl-btn-ghost:hover {
+    background: var(--sl-bg);
+  }
+}
+
+/* ---------- Dialog (MUI renders in a portal, so classes are global) ---------- */
+.sl-dialog-paper.MuiDialog-paper {
+  border-radius: 16px; /* wins on specificity, no !important */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.sl-dialog-title.MuiDialogTitle-root {
+  padding: 18px 24px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #064e3b;
+}
+
+.sl-dialog-content.MuiDialogContent-root {
+  padding: 22px 24px 8px;
+}
+
+.sl-dialog-paper .sl-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.sl-dialog-paper .sl-detail {
+  padding: 12px 14px;
+  background: #f4f8f6;
+  border: 1px solid #e7eeea;
+  border-left: 4px solid #087f5b;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.sl-dialog-paper .sl-detail-full {
+  grid-column: 1 / -1;
+}
+
+.sl-dialog-paper .sl-detail span,
+.sl-dialog-paper .sl-report span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #84928d;
+}
+
+.sl-dialog-paper .sl-detail strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #243b36;
+  word-break: break-word;
+}
+
+.sl-dialog-paper .sl-report {
+  margin-top: 14px;
+}
+
+.sl-dialog-paper .sl-report p {
+  margin: 0;
+  padding: 14px;
+  min-height: 80px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #243b36;
+  background: #fafcfb;
+  border: 1px solid #e7eeea;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sl-dialog-paper .sl-dialog-actions-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 12px;
+}
+
+.sl-dialog-actions.MuiDialogActions-root {
+  padding: 10px 24px 20px;
+}
+
+/* ---------- Responsive: table layout (container queries) ---------- */
+
+/* Tablet / small laptop: tighten the table so it fits without scrolling */
+@container sl (max-width: 1100px) {
+  .sl-table thead th,
+  .sl-table tbody td {
+    padding: 12px;
+  }
+}
+
+/* Narrow space (phone, or tablet beside a sidebar): rows become cards */
+@container sl (max-width: 859.98px) {
+  .sl-search {
+    width: 100%;
+  }
+
+  .sl-header {
+    align-items: stretch;
+  }
+
+  .sl-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .sl-table {
+    min-width: 0;
+    background: transparent;
+  }
+
+  .sl-table thead {
+    display: none; /* labels come from data-label */
+  }
+
+  .sl-table,
+  .sl-table tbody,
+  .sl-table tr,
+  .sl-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .sl-table tbody tr {
+    margin-bottom: 12px;
+    padding: 4px 16px;
+    background: #ffffff;
+    border: 1px solid var(--sl-border);
+    border-radius: 14px;
+    box-shadow: var(--sl-shadow);
+  }
+
+  .sl-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere; /* long names and dates can't overflow the card */
+  }
+
+  .sl-table tbody td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sl-text-muted);
+    text-align: left;
+  }
+
+  /* Dividers inside EVERY card, none after its last cell */
+  .sl-table tbody tr td:not(:last-child) {
+    border-bottom: 1px solid var(--sl-border);
+  }
+
+  .sl-table tbody tr td:last-child {
+    border-bottom: none;
+  }
+
+  /* Patient name becomes the card title */
+  .sl-table tbody td:first-child {
+    justify-content: flex-start;
+    padding-top: 14px;
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .sl-table tbody td:first-child::before {
+    display: none;
+  }
+
+  .sl-table td.sl-center {
+    text-align: right;
+  }
+
+  .sl-icon-btn {
+    width: 44px; /* 44px touch target */
+    height: 44px;
+  }
+}
+
+/* ---------- Responsive: dialog (viewport queries, it lives in a portal) ---------- */
+@media (max-width: 600px) {
+  .sl-dialog-paper.MuiDialog-paper {
+    margin: 12px; /* MUI default is 32px */
+    width: calc(100% - 24px);
+    max-height: calc(100% - 24px);
+  }
+
+  .sl-dialog-title.MuiDialogTitle-root {
+    padding: 16px 18px;
+  }
+
+  .sl-dialog-content.MuiDialogContent-root {
+    padding: 18px 18px 8px;
+  }
+
+  .sl-dialog-actions.MuiDialogActions-root {
+    padding: 8px 18px 18px;
+  }
+
+  .sl-dialog-paper .sl-dialog-actions-inline .sl-btn {
+    flex: 1 1 140px; /* WhatsApp and Print fill the row */
+  }
+}
+
+@media (max-width: 480px) {
+  .sl-dialog-paper .sl-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sl-root *,
+  .sl-dialog-paper * {
+    transition: none !important;
+  }
+
+  .sl-icon-btn:active {
+    transform: none;
+  }
+}

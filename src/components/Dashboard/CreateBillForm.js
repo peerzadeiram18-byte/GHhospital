@@ -3019,11 +3019,11 @@ const selectedVisit = visits.find(
           <h1>🏥 Hospital Bill & Payment Receipt</h1>
 
           <h2>
-            Dr. M.I. Jamkhanawala Tibbia Unani Medical College
+            Kloud Hospital Systems
           </h2>
 
           <p>
-            Haji Abdul Razzak Kalsekar Tibbia Hospital
+            Kloud Hospital Systems
           </p>
 
           

@@ -1791,11 +1791,11 @@ const handlePrint = () => {
               >
 
                 <h1 style={{ margin: 0 }}>
-                  Dr. M.I. Jamkhanawala Tibbia Medical College
+                  Kloud Hospital Systems
                 </h1>
 
                 <p style={{ margin: "5px 0" }}>
-                  Haji Abdul Razzak Kalsekar Tibbia Hospital
+                  Kloud Hospital Systems
                 </p>
 
                 <p style={{ margin: "5px 0" }}>
