@@ -801,8 +801,21 @@ import "./BookAppointment.css";
 // API CONFIGURATION
 // =====================================
 
+// const BASE_URL = (
+//   process.env.REACT_APP_BASE_URL || "http://localhost:9002"
+// ).replace(/\/+$/, "");
+
+// const MENU_PROPS = {
+//   PaperProps: {
+//     className: "ba-menu-paper",
+//     style: {
+//       maxHeight: 300
+//     }
+//   }
+// };
+
 const BASE_URL = (
-  process.env.REACT_APP_BASE_URL || "http://localhost:9002"
+  process.env.REACT_APP_BASE_URL || "https://api.kloudhms.bookyourresearch.com"
 ).replace(/\/+$/, "");
 
 const MENU_PROPS = {
