@@ -1,0 +1,19 @@
+{
+  "files": {
+    "main.css": "/static/css/main.bd07c2e7.css",
+    "main.js": "/static/js/main.dfdd5963.js",
+    "static/js/453.a2288c7d.chunk.js": "/static/js/453.a2288c7d.chunk.js",
+    "static/media/admin-dash-bg.jpg": "/static/media/admin-dash-bg.de5b0c71931db8125d11.jpg",
+    "static/media/loginbj.jpeg": "/static/media/loginbj.9b66d9dc0fdc5e4cb5ad.jpeg",
+    "static/media/heroImage.png": "/static/media/heroImage.d261e58cc5f4d8e2b76b.png",
+    "static/media/logo-icon (1).png": "/static/media/logo-icon (1).3baeace8925379363deb.png",
+    "index.html": "/index.html",
+    "main.bd07c2e7.css.map": "/static/css/main.bd07c2e7.css.map",
+    "main.dfdd5963.js.map": "/static/js/main.dfdd5963.js.map",
+    "453.a2288c7d.chunk.js.map": "/static/js/453.a2288c7d.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bd07c2e7.css",
+    "static/js/main.dfdd5963.js"
+  ]
+}
